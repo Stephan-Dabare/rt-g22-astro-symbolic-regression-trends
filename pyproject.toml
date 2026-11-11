@@ -1,0 +1,7 @@
+[project]
+name = "rt-astro-symbolic-regression-trends"
+version = "0.1.0"
+description = "Symbolic regression for discovering trends in astronomical data."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
