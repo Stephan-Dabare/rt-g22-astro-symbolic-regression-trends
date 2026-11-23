@@ -46,9 +46,9 @@ def matches_law(expr, log_space, slope_tol=0.02):
     """Raw: P = c * a^(3/2) for some constant c. Log: log P = 1.5 log a + c."""
     if log_space:
         slope = sp.diff(expr, x)
-        return bool(slope.free_symbols == set() and abs(float(slope) - 1.5) <= slope_tol * 1.5)
+        return bool(slope.free_symbols == set() and slope.is_finite and abs(float(slope) - 1.5) <= slope_tol * 1.5)
     ratio = sp.simplify(expr / x ** sp.Rational(3, 2))
-    return ratio.free_symbols == set() and ratio != 0
+    return ratio.free_symbols == set() and bool(ratio.is_finite) and ratio != 0
 
 
 def koza_regressor(seed):
