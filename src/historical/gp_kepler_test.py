@@ -65,7 +65,7 @@ def koza_regressor(seed):
         p_hoist_mutation=0.0,
         p_point_mutation=0.1,
         parsimony_coefficient=0.01,
-        metric="mse",
+        metric="mse", # Mean Squared Error
         random_state=seed,
         n_jobs=1,
     )
