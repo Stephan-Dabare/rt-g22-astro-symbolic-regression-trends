@@ -6,7 +6,7 @@ It tries to rediscover Kepler's third law (P ∝ a^(3/2)).
 
 ```bash
 uv sync
-uv run python src/historical/gp_kepler_test.py
+uv run python src/historical/kepler.py
 ```
 
 - Data: PMLB `first_principles_kepler` (6 planets, a in AU, P in days) at `data/first_principles_kepler.tsv.gz`.

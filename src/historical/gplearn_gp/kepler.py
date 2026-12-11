@@ -107,7 +107,7 @@ def main():
                 rows.append(row)
                 print(f"{name:12s} {transform:4s} seed={seed} recovered={row['recovered']!s:5s} {row['simplified']}")
     df = pd.DataFrame(rows)
-    df.to_csv(RESULTS / "historical_test.csv", index=False)
+    df.to_csv(RESULTS / "gplearn_kepler.csv", index=False)
     print(df.groupby(["dataset", "transform"])["recovered"].agg(["sum", "count"]))
 
 
