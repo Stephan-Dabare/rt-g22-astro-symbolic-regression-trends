@@ -1,0 +1,10 @@
+method,equation,seed,expression,simplified,translation_ok,complexity,recovered,nmse,r2,extrapolation_nmse,fitted_H0,constant_error_pct,runtime_s,equations_tried,train_mse,lowest_mse_expression,lowest_mse_train,initial_program,description,model,program
+llmsr,hubble,0,77.4859640601104*d,77.4859640601104*d,True,3,True,0.21634636759898876,0.7836536324010113,3.890317125288476,77.48596406011039,83.6871654610294,3157.94,160,6541754.2944544535,83.9342100748577*d*(0.000279974388397915*d*(0.000279974388397915*d*(0.000279974388397915*d*(0.000279974388397915*d*(0.000279974388397915*d*(670.282150024768*d - 135071.71042989) + 17646.232130856) - 4358.34699833191) + 265.187611818499) - 5.58333909343755) + 1.0),6400748.210470896,constant,hubble,nvidia/nemotron-3-ultra-550b-a55b,"def equation(d: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.
+
+    Implements Hubble's Law: v = H0 * d
+    params[0] corresponds to the Hubble constant H0 (km/s/Mpc).
+    """"""
+    # Hubble's law: recession velocity is proportional to distance
+    H0 = params[0]
+    return H0 * d"
