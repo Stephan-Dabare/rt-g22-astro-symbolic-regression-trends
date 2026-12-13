@@ -29,3 +29,14 @@ tournament_size = 7
 p_subtree_mutation = 0.0
 p_hoist_mutation = 0.0
 p_point_mutation = 0.0
+
+[methods.pysr]
+niterations = 10
+populations = 8
+population_size = 50
+ncycles_per_iteration = 50
+binary_operators = ["+", "-", "*", "/"]
+unary_operators = ["sqrt", "sin", "cos"]
+maxsize = 20
+model_selection = "best"
+precision = 64 
