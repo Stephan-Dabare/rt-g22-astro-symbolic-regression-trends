@@ -11,7 +11,12 @@ def load(cfg):
     if "sample" in cfg:
         df = df.sample(cfg["sample"], random_state=0)
     symbols = sp.symbols(list(cfg["inputs"]), positive=True)
-    law = sp.sympify(cfg["law"], locals=dict(zip(cfg["inputs"], symbols)))
-    X = df[list(cfg["inputs"].values())].to_numpy()
-    y = df.eval(cfg["target"]).to_numpy()
-    return X, y, symbols, law
+    names = dict(zip(cfg["inputs"], symbols))
+    return {
+        "X": df[list(cfg["inputs"].values())].to_numpy(),
+        "y": df.eval(cfg["target"]).to_numpy(),
+        "symbols": symbols,
+        "law": sp.sympify(cfg["law"], locals=names),
+        "template": sp.sympify(cfg["template"], locals=names),
+        "reference": cfg["reference"],
+    }
