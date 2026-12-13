@@ -7,11 +7,17 @@ import pandas as pd
 
 import equations
 import evaluate
-from methods import gplearn_gp
+from methods import gplearn_gp 
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
-METHODS = {"gplearn": gplearn_gp}
+def load_pysr():
+    from methods import pysr_gp
+    return pysr_gp
+METHODS = {
+    "gplearn": gplearn_gp,
+    "pysr": None,
+}
 
 
 def main():
@@ -25,7 +31,13 @@ def main():
     eq = equations.load(cfg["equations"][args.equation])
     X, y, symbols = eq["X"], eq["y"], eq["symbols"]
     split = evaluate.split_outer(X, y, cfg["test_fraction"])
-    method, params = METHODS[args.method], cfg["methods"][args.method]
+    method = (
+        load_pysr()
+        if args.method == "pysr"
+        else METHODS[args.method]
+    )
+
+    params = cfg["methods"][args.method]
 
     rows = []
     for seed in range(cfg["seeds"]):
