@@ -1,0 +1,11 @@
+,qwen2.5-coder:7b
+1. Recovery rate (full data),1/1
+4. Complexity (mean nodes),7.0
+"5. Exponent error vs 1.5 (mean %, power-law fits only)",nan
+6. Full-fit NMSE std across seeds,nan
+6. Distinct equations across seeds,1
+7. Run time per run (mean s),41.4
+7. LLM samples per run (valid),10 (10.0)
+7. Tokens per run (mean),"4,963"
+7. Samples to first correct (median),2
+10. Units check (seeds passing),1/1
