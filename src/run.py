@@ -7,7 +7,6 @@ import pandas as pd
 
 import equations
 import evaluate
-from methods import gplearn_gp 
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
@@ -15,7 +14,6 @@ def load_pysr():
     from methods import pysr_gp
     return pysr_gp
 METHODS = {
-    "gplearn": gplearn_gp,
     "pysr": None,
 }
 
