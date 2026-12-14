@@ -1,173 +1,475 @@
-"""
-scripts/run_memorisation.py
-
-Run the four Newton memorisation conditions sequentially in a single
-process. Uses Qwen2.5-Coder via Ollama.
-
-python scripts/run_memorisation.py --seeds 1 --rounds 20
-
-Usage:
-    python scripts/run_memorisation.py                       # all four, 1 seed × 20 rounds
-    python scripts/run_memorisation.py --seeds 3 --rounds 20
-    python scripts/run_memorisation.py --conditions primary  # single condition
-"""
 from __future__ import annotations
-
-import argparse
-import sys
+import threading
 import time
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import sys
+import traceback
+from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
-import pandas as pd
+import nbformat
+from nbclient import NotebookClient
 
-# Reuse the working comparison machinery
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.compare_models_llmsr import (
-    CFG, ROOT, RESULTS_DIR,
-    compile_program, create_client, evaluate_candidate,
-    fit_params, initial_program, llmsr_search,
-    newton_recovery, predictor, to_sympy, MODELS,
+
+# ------------------------------------------------------------
+# PROJECT PATHS
+# ------------------------------------------------------------
+
+ROOT = Path(__file__).resolve().parents[1]
+
+NOTEBOOK = (
+    ROOT / "src" / "methods" / "LLM-SR"
+    / "llmsr_newton_law_ollama.ipynb"
 )
 
-# ---- Override the model to always use Qwen ----
-MODEL_KEY = "qwen"
-MODEL_NAME = MODELS[MODEL_KEY]["name"]
-MODEL_MAX_TOKENS = MODELS[MODEL_KEY]["max_tokens"]
+RESULTS_DIR = ROOT / "results"
+RUNS_DIR = RESULTS_DIR / "runs"
 
-import scripts.compare_models_llmsr as cmp
-cmp.MODELS[MODEL_KEY]["name"] = MODEL_NAME
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+RUNS_DIR.mkdir(parents=True, exist_ok=True)
+
+
+# ------------------------------------------------------------
+# FIXED MODEL
+# ------------------------------------------------------------
+
+MODEL_NAME = "qwen2.5-coder:7b"
+PROVIDER = "ollama"
+
+
+# ------------------------------------------------------------
+# FOUR EXPERIMENTAL CONDITIONS
+# ------------------------------------------------------------
 
 CONDITIONS = {
-    "primary":        dict(DATA_PREVIEW=True,  DESCRIPTION_MODE="newton",  COUNTERFACTUAL=False),
-    "datablind":      dict(DATA_PREVIEW=False, DESCRIPTION_MODE="newton",  COUNTERFACTUAL=False),
-    "generic":        dict(DATA_PREVIEW=True,  DESCRIPTION_MODE="generic", COUNTERFACTUAL=False),
-    "counterfactual": dict(DATA_PREVIEW=True,  DESCRIPTION_MODE="newton",  COUNTERFACTUAL=True),
+    "primary": {
+        "description_mode": "newton",
+        "data_preview": True,
+        "counterfactual": False,
+        "result_file": "llmsr_newton.csv",
+    },
+    "datablind": {
+        "description_mode": "newton",
+        "data_preview": False,
+        "counterfactual": False,
+        "result_file": "llmsr_newton_datablind.csv",
+    },
+    "generic": {
+        "description_mode": "generic",
+        "data_preview": True,
+        "counterfactual": False,
+        "result_file": "llmsr_newton_generic.csv",
+    },
+    "counterfactual": {
+        "description_mode": "newton",
+        "data_preview": True,
+        "counterfactual": True,
+        "result_file": "llmsr_newton_counterfactual.csv",
+    },
 }
 
-OUT_DIR = ROOT / "results"
-OUT_DIR.mkdir(exist_ok=True)
+
+def make_run_id():
+    return datetime.now(timezone.utc).strftime(
+        "%Y%m%dT%H%M%S_%fZ"
+    )
+
+def format_duration(seconds):
+    seconds = int(seconds)
+    hours, remainder = divmod(seconds, 3600)
+    minutes, seconds = divmod(remainder, 60)
+    return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
 
 
-def run_condition(name, cfg_overrides, seeds, iterations):
-    print(f"\n{'='*70}")
-    print(f"CONDITION: {name}")
-    print(f"  DATA_PREVIEW     = {cfg_overrides['DATA_PREVIEW']}")
-    print(f"  DESCRIPTION_MODE = {cfg_overrides['DESCRIPTION_MODE']}")
-    print(f"  COUNTERFACTUAL   = {cfg_overrides['COUNTERFACTUAL']}")
-    print(f"  Model            = {MODEL_NAME}")
-    print(f"  Seeds            = {seeds}")
-    print(f"  Rounds           = {iterations}")
-    print(f"{'='*70}")
+def show_progress(completed, total, elapsed):
+    width = 30
+    percent = completed / total
+    filled = int(width * percent)
 
-    # Inject the switch settings into the notebook-global cfg via monkey-patch
-    # (the compare_models module reads these module-level constants)
-    cmp.DATA_PREVIEW     = cfg_overrides["DATA_PREVIEW"]
-    cmp.DESCRIPTION_MODE = cfg_overrides["DESCRIPTION_MODE"]
-    cmp.COUNTERFACTUAL   = cfg_overrides["COUNTERFACTUAL"]
+    bar = "#" * filled + "." * (width - filled)
 
-    # Adjust the expected coefficients for counterfactual
-    if cfg_overrides["COUNTERFACTUAL"]:
-        cmp.EXPECTED = {
-            "k1": 1.0, "k2": 1.0, "k3": -3.0,
-            "b": float(__import__("numpy").log10(6.67430e-11) + 1.0),
-        }
-    else:
-        cmp.EXPECTED = {
-            "k1": 1.0, "k2": 1.0, "k3": -2.0,
-            "b": float(__import__("numpy").log10(6.67430e-11 * 1e10)),
-        }
+    print(
+        f"\rOverall: [{bar}] {percent * 100:5.1f}% "
+        f"| Runs: {completed}/{total} "
+        f"| Elapsed: {format_duration(elapsed)}",
+        flush=True,
+    )
 
-    # Load data
-    eq = cmp.equations.load(CFG["equations"]["newton"])
-    X, y, symbols = eq["X"], eq["y"], eq["symbols"]
 
-    # Counterfactual: rebuild y
-    if cfg_overrides["COUNTERFACTUAL"]:
-        import numpy as np
-        raw = pd.read_csv(ROOT / "data" / "newton" / "newton_solar_system.csv")
-        G_REF = 6.67430e-11
-        F_cf = G_REF * raw["mass_1_kg"] * raw["mass_2_kg"] / raw["distance_m"] ** 3
-        y = np.log10(F_cf / 1e22).to_numpy()
+def heartbeat(stop_event, condition, run_index, total_runs, start_time):
+    while not stop_event.wait(30):
+        elapsed = time.monotonic() - start_time
 
-    split = cmp.evaluate.split_outer(X, y, CFG["test_fraction"])
-    X_train, y_train, X_test, y_test = split
-
-    # Run each seed
-    from scripts.compare_models_llmsr import create_logger
-    rows = []
-    for seed in range(seeds):
-        t0 = time.perf_counter()
-        logger = create_logger(f"memorisation_{name}", seed)
-        best, candidates, samples, stats = llmsr_search(
-            MODEL_KEY, X_train, y_train, symbols, iterations, seed, logger
+        print(
+            f"\n[RUNNING] {condition.upper()} "
+            f"| Run {run_index}/{total_runs} "
+            f"| Elapsed: {format_duration(elapsed)} "
+            f"| Notebook execution is still active.",
+            flush=True,
         )
-        runtime = time.perf_counter() - t0
 
-        if best is None:
-            row = {"condition": name, "seed": seed, "recovered": False,
-                   "runtime_s": runtime, **stats}
-        else:
-            ev = evaluate_candidate(best, X, y, symbols, split, quick=False)
-            row = {"condition": name, "seed": seed, "runtime_s": runtime,
-                   "model": MODEL_KEY, "model_name": MODEL_NAME,
-                   **stats, **ev}
 
-        rows.append(row)
-        print(f"  seed={seed}  recovered={row['recovered']}  "
-              f"G_err={row.get('G_relative_error_pct', float('nan')):.2f}%")
+def notebook_kernel_name(notebook):
+    return (
+        notebook.metadata.get("kernelspec", {}).get("name")
+        or "python3"
+    )
 
-    df = pd.DataFrame(rows)
-    out_path = OUT_DIR / f"llmsr_newton_{name}.csv" if name != "primary" else OUT_DIR / "llmsr_newton.csv"
-    df.to_csv(out_path, index=False)
-    print(f"\nSaved → {out_path}")
-    return df
+
+def check_notebook_patches(notebook):
+    source = "\n".join(
+        cell.source
+        for cell in notebook.cells
+        if cell.cell_type == "code"
+    )
+
+    required = [
+        "LLMSR_SEEDS",
+        "LLMSR_ROUNDS",
+        "LLMSR_DESCRIPTION_MODE",
+        "LLMSR_DATA_PREVIEW",
+        "LLMSR_COUNTERFACTUAL",
+        "expected_coefficients",
+        "run_id",
+    ]
+
+    missing = [item for item in required if item not in source]
+
+    if missing:
+        raise RuntimeError(
+            "The notebook is missing some automation edits: "
+            + ", ".join(missing)
+            + ". Check Parts 1 and 2 before running."
+        )
+
+
+def make_environment(args, condition, run_id):
+    env = {
+        "LLMSR_RUN_ID": run_id,
+        "LLMSR_SEEDS": ",".join(str(s) for s in args.seed_values),
+        "LLMSR_ROUNDS": str(args.rounds),
+
+        "LLMSR_DESCRIPTION_MODE": condition["description_mode"],
+        "LLMSR_DATA_PREVIEW": str(condition["data_preview"]).lower(),
+        "LLMSR_COUNTERFACTUAL": str(condition["counterfactual"]).lower(),
+
+        "LLMSR_SAMPLES_PER_PROMPT": str(args.samples_per_prompt),
+        "LLMSR_EXAMPLES_PER_PROMPT": str(args.examples_per_prompt),
+        "LLMSR_EXAMPLE_TEMPERATURE": str(args.example_temperature),
+        "LLMSR_TEMPERATURE": str(args.temperature),
+        "LLMSR_MAX_PARAMS": str(args.max_params),
+    }
+
+    return env
+
+
+def run_condition(name, args, run_id, archive_dir,
+                  run_index, total_runs):
+    condition = CONDITIONS[name]
+
+    print("\n" + "=" * 72)
+    print(f"RUNNING CONDITION: {name.upper()}")
+    print("=" * 72)
+
+    notebook = nbformat.read(NOTEBOOK, as_version=4)
+    check_notebook_patches(notebook)
+
+    kernel_name = notebook_kernel_name(notebook)
+
+    env = make_environment(args, condition, run_id)
+
+    mode_dir = archive_dir / name
+    mode_dir.mkdir(parents=True, exist_ok=True)
+
+    executed_notebook = mode_dir / f"{name}_executed.ipynb"
+
+    print(f"Model:       {MODEL_NAME}")
+    print(f"Seeds:       {args.seed_values}")
+    print(f"Rounds:      {args.rounds}")
+    print(f"Temperature: {args.temperature}")
+    print(f"Kernel:      {kernel_name}")
+    print(f"Notebook:    {NOTEBOOK}")
+
+    # Each condition gets its own fresh Jupyter kernel.
+    client = NotebookClient(
+        notebook,
+        timeout=None,
+        kernel_name=kernel_name,
+        resources={"metadata": {"path": str(ROOT)}},
+        allow_errors=False,
+    )
+    stop_event = threading.Event()
+    start_time = time.monotonic()
+
+    monitor = threading.Thread(
+        target=heartbeat,
+        args=(
+            stop_event,
+            name,
+            run_index,
+            total_runs,
+            start_time,
+        ),
+        daemon=True,
+    )
+
+    print(
+        f"\nStarting run {run_index}/{total_runs}: "
+        f"{name.upper()}",
+        flush=True,
+    )
+
+    monitor.start()
+
+    try:
+        # The new kernel inherits these environment variables.
+        with patch.dict(os.environ, env):
+            client.execute(cwd=str(ROOT))
+
+        elapsed = time.monotonic() - start_time
+
+        print(
+            f"\n[SUCCESS] {name.upper()} completed "
+            f"in {format_duration(elapsed)}",
+            flush=True,
+        )
+
+    except Exception:
+        error_text = traceback.format_exc()
+
+        (mode_dir / "execution_error.txt").write_text(
+            error_text,
+            encoding="utf-8",
+        )
+
+        # Preserve the notebook and its outputs, including the failing cell.
+        nbformat.write(notebook, executed_notebook)
+
+        print(f"\nERROR while running {name}:")
+        print(error_text)
+
+        raise
+
+    finally:
+        stop_event.set()
+        monitor.join(timeout=2)
+
+    # Save the fully executed notebook.
+    nbformat.write(notebook, executed_notebook)
+
+    # Archive the CSV files created by the notebook.
+    result_file = condition["result_file"]
+    result_path = RESULTS_DIR / result_file
+
+    if not result_path.exists():
+        raise FileNotFoundError(
+            f"The notebook completed, but the expected result CSV "
+            f"was not created: {result_path}"
+        )
+
+    files_to_copy = [
+        result_file,
+        result_file.replace(".csv", "_samples.csv"),
+        result_file.replace(".csv", "_summary.csv"),
+        result_file.replace(".csv", "_plot.png"),
+    ]
+
+    for filename in files_to_copy:
+        source = RESULTS_DIR / filename
+
+        if source.exists():
+            shutil.copy2(source, mode_dir / filename)
+
+    print(f"\nSaved condition results to: {mode_dir}")
+
+    return result_path
 
 
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--seeds", type=int, default=1)
-    p.add_argument("--rounds", type=int, default=20)
-    p.add_argument("--conditions", default="primary,datablind,generic,counterfactual")
-    args = p.parse_args()
+    global NOTEBOOK
+    parser = argparse.ArgumentParser(
+        description="Run all four Newton LLM-SR conditions."
+    )
 
-    wanted = [c.strip() for c in args.conditions.split(",") if c.strip()]
-    for name in wanted:
-        if name not in CONDITIONS:
-            print(f"[SKIP] unknown condition: {name}")
-            continue
-        try:
-            run_condition(name, CONDITIONS[name], args.seeds, args.rounds)
-        except Exception as e:
-            print(f"[ERROR] {name}: {e}")
-            import traceback; traceback.print_exc()
+    parser.add_argument("--seeds", type=int, default=5)
+    parser.add_argument("--rounds", type=int, default=40)
 
-    # Final summary if all four exist
-    from scripts.compare_models_llmsr import run_comparison  # not used, just ensure module loads
-    all_files = {
-        "primary": "llmsr_newton.csv",
-        "datablind": "llmsr_newton_datablind.csv",
-        "generic": "llmsr_newton_generic.csv",
-        "counterfactual": "llmsr_newton_counterfactual.csv",
+    parser.add_argument(
+        "--conditions",
+        default="primary,datablind,generic,counterfactual",
+        help="Comma-separated condition names.",
+    )
+
+    parser.add_argument("--samples-per-prompt", type=int, default=4)
+    parser.add_argument("--examples-per-prompt", type=int, default=2)
+    parser.add_argument("--example-temperature", type=float, default=3.0)
+    parser.add_argument("--temperature", type=float, default=0.8)
+    parser.add_argument("--max-params", type=int, default=4)
+
+    parser.add_argument(
+        "--notebook",
+        default=str(NOTEBOOK),
+        help="Optional path to the experiment notebook.",
+    )
+
+    args = parser.parse_args()
+
+    NOTEBOOK = Path(args.notebook).resolve()
+
+    if not NOTEBOOK.is_file():
+        raise FileNotFoundError(
+            f"Notebook not found: {NOTEBOOK}\n"
+            "Check the notebook path or use --notebook."
+        )
+
+    if args.seeds < 1 or args.rounds < 1:
+        parser.error("--seeds and --rounds must both be positive.")
+
+    if args.samples_per_prompt < 1 or args.examples_per_prompt < 1:
+        parser.error("Prompt sample/example counts must be positive.")
+
+    if args.temperature < 0 or args.example_temperature <= 0:
+        parser.error("Invalid temperature setting.")
+
+    wanted = [
+        name.strip()
+        for name in args.conditions.split(",")
+        if name.strip()
+    ]
+
+    unknown = [name for name in wanted if name not in CONDITIONS]
+
+    if unknown:
+        parser.error(f"Unknown conditions: {unknown}")
+
+    if not wanted:
+        parser.error("No conditions selected.")
+
+    args.seed_values = list(range(args.seeds))
+
+    run_id = make_run_id()
+    archive_dir = RUNS_DIR / run_id
+    archive_dir.mkdir(parents=True, exist_ok=True)
+
+    # Read and preserve the complete TOML project configuration.
+    import tomllib
+
+    config_path = ROOT / "config.toml"
+
+    with open(config_path, "rb") as f:
+        project_config = tomllib.load(f)
+
+    notebook_hash = hashlib.sha256(
+        NOTEBOOK.read_bytes()
+    ).hexdigest()
+
+    run_config = {
+        "run_id": run_id,
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "provider": PROVIDER,
+        "model": MODEL_NAME,
+        "notebook": str(NOTEBOOK),
+        "notebook_sha256": notebook_hash,
+        "seeds": args.seed_values,
+        "rounds": args.rounds,
+        "samples_per_prompt": args.samples_per_prompt,
+        "examples_per_prompt": args.examples_per_prompt,
+        "example_temperature": args.example_temperature,
+        "temperature": args.temperature,
+        "max_params": args.max_params,
+        "conditions": {
+            name: CONDITIONS[name] for name in wanted
+        },
+        "project_config_toml": project_config,
     }
-    summary = []
-    for name, fname in all_files.items():
-        p = OUT_DIR / fname
-        if p.exists():
-            df = pd.read_csv(p)
-            summary.append({
-                "condition": name,
-                "recovery_rate": df["recovered"].mean(),
-                "median_G_err_pct": df.get("G_relative_error_pct", pd.Series([float("nan")])).median(),
-                "median_nmse": df.get("nmse", pd.Series([float("nan")])).median(),
-                "median_nodes": df.get("complexity", pd.Series([float("nan")])).median(),
-            })
-    if summary:
-        summ = pd.DataFrame(summary)
-        summ.to_csv(OUT_DIR / "llmsr_newton_memorisation_summary.csv", index=False)
-        print("\n" + "="*70)
-        print("MEMORISATION SUMMARY")
-        print("="*70)
-        print(summ.to_string(index=False))
+
+    # Save the complete run configuration before starting.
+    config_file = archive_dir / "config.json"
+
+    config_file.write_text(
+        json.dumps(run_config, indent=4, default=str),
+        encoding="utf-8",
+    )
+
+    print("\n" + "#" * 72)
+    print("NEWTON LLM-SR AUTOMATED EXPERIMENT")
+    print("#" * 72)
+    print(f"Run ID:    {run_id}")
+    print(f"Model:     {MODEL_NAME}")
+    print(f"Seeds:     {args.seed_values}")
+    print(f"Rounds:    {args.rounds}")
+    print(f"Conditions: {wanted}")
+    print(f"Archive:   {archive_dir}")
+
+    successful = []
+    failed = []
+
+    total_runs = len(wanted)
+    experiment_start = time.monotonic()
+
+    for index, name in enumerate(wanted, start=1):
+
+        show_progress(
+            index - 1,
+            total_runs,
+            time.monotonic() - experiment_start,
+        )
+
+        try:
+            run_condition(
+                name,
+                args,
+                run_id,
+                archive_dir,
+                index,
+                total_runs,
+            )
+
+            successful.append(name)
+
+        except Exception:
+            failed.append(name)
+            print(
+                f"\n[FAILED] {name.upper()}. "
+                "Continuing to the next condition.",
+                flush=True,
+            )
+
+        show_progress(
+            index,
+            total_runs,
+            time.monotonic() - experiment_start,
+        )
+
+    print("\n")
+
+    # Save a final run report.
+    report = {
+        "run_id": run_id,
+        "successful_conditions": successful,
+        "failed_conditions": failed,
+        "completed_at_utc": datetime.now(timezone.utc).isoformat(),
+    }
+
+    (archive_dir / "run_report.json").write_text(
+        json.dumps(report, indent=4),
+        encoding="utf-8",
+    )
+
+    print("\n" + "=" * 72)
+    print("EXPERIMENT RUN FINISHED")
+    print("=" * 72)
+    print("Successful:", successful)
+    print("Failed:", failed)
+    print("Archived results:", archive_dir)
+
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

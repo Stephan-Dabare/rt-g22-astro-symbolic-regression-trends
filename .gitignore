@@ -49,3 +49,7 @@ wandb/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+
+# Generated experiment outputs
+results/runs/

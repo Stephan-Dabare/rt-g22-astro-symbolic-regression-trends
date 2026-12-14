@@ -17,7 +17,8 @@ import pandas as pd
 from scipy.optimize import minimize
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results"
+RUN_ID = "20261214T182528_196065Z"
+RESULTS = ROOT / "results" / "runs" / RUN_ID
 sys.path.insert(0, str(ROOT / "src"))
 import equations
 
@@ -150,13 +151,13 @@ def analyse_row(program_code, expected):
 
 
 def main():
-    for fname in [
-        "llmsr_newton.csv",
-        "llmsr_newton_datablind.csv",
-        "llmsr_newton_generic.csv",
-        "llmsr_newton_counterfactual.csv",
+    for subdir, fname in [
+        ("primary", "llmsr_newton.csv"),
+        ("datablind", "llmsr_newton_datablind.csv"),
+        ("generic", "llmsr_newton_generic.csv"),
+        ("counterfactual", "llmsr_newton_counterfactual.csv"),
     ]:
-        path = RESULTS / fname
+        path = RESULTS / subdir / fname
         key = fname.replace(".csv", "")
 
         if not path.exists():
@@ -192,7 +193,7 @@ def main():
                 print(f"  [seed {row.get('seed')}] error: {e}")
 
         out = pd.DataFrame(rows)
-        out_path = RESULTS / fname.replace(".csv", "_analysed.csv")
+        out_path = path.with_name(path.stem + "_analysed.csv")
         out.to_csv(out_path, index=False)
 
         print(f"\n=== {fname} ===")
