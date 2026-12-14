@@ -1,0 +1,88 @@
+model,model_name,sample_number,status,raw_response,code,raw_response_length,response_length,think_length,extracted,request_runtime_s,error,iteration,seed,fit_status,symbolic_status,mse,complexity,params,expression
+deepseek,deepseek-r1:8b,1,success,"
+To solve this problem, we need to model Newton's law of universal gravitation in logarithmic form. The law states that the gravitational force between two masses is proportional to the product of their masses and inversely proportional to the square of the distance between them. By",,283,283,0,False,52.53186058998108,,1,0,,,,,,
+deepseek,deepseek-r1:8b,2,success,,,0,0,0,False,42.95603275299072,,1,0,,,,,,
+deepseek,deepseek-r1:8b,3,success,,,0,0,0,False,43.02211833000183,,1,0,,,,,,
+deepseek,deepseek-r1:8b,4,success,"
+To model Newton's law of universal gravitation in logarithmic form, we derive the equation from the original force formula \( F = G \cdot \frac{m_1 \cdot m_2}{r^2} \). Taking the base-10 logarithm of both sides:
+
+\[
+\log_{10}(F) = \log_{10}(G) + \log_{10}(m_1) + \log_{10}(m_2) - 2 \cdot \log_{10}(r)
+\]
+
+This can be rewritten using the given inputs \( x1 = \log_{10}(m_1) \), \( x2 = \log_{10}(m_2) \), \( x3 = \log_{10}(r) \) and the parameter \( params[0] = \log_{10}(G) \):
+
+\[
+\log_{10}(F) = params[0] + x1 + x2 - 2 \cdot x3
+\]
+
+The equation is affine in the input variables \( x1 \), \( x2 \), and \( x3 \), with the parameter \( params[0] \) representing \( \log_{10}(G) \). The implementation uses NumPy operations for compatibility and adheres to the specified requirements.
+
+```python
+def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] + x1 + x2 - 2 * x3
+```","def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] + x1 + x2 - 2 * x3",951,951,0,True,39.69209957122803,,1,0,success,success,4.077845773464671e-05,7.0,[-0.17265684  1.          1.          1.        ],x1 + x2 - 2*x3 - 0.172656844014814
+deepseek,deepseek-r1:8b,1,success,,,0,0,0,False,43.52690863609314,,2,0,,,,,,
+deepseek,deepseek-r1:8b,2,success,,,0,0,0,False,43.285889863967896,,2,0,,,,,,
+deepseek,deepseek-r1:8b,3,success,,,0,0,0,False,44.00822997093201,,2,0,,,,,,
+deepseek,deepseek-r1:8b,4,success,,,0,0,0,False,44.20430135726929,,2,0,,,,,,
+deepseek,deepseek-r1:8b,1,success,,,0,0,0,False,42.91627597808838,,3,0,,,,,,
+deepseek,deepseek-r1:8b,2,success,"
+The affine equation in logarithmic form for Newton's law of universal gravitation is derived from the relationship between the gravitational force, masses, and distance. The general form is `log_force = params[0] + x1 + x2 - 2 * x3`, where `x1`, `x2`, and `x3` are the logarithmic inputs for the masses and distance, respectively. The parameter `params[0]` represents the logarithmic constant from the gravitational constant (G) in the original equation. This equation models the logarithmic force as a linear combination of the logarithmic inputs plus a constant, adhering to the affine requirement in the problem constraints.
+
+The implementation uses the provided `params` array where the first element is the constant term. The equation is evaluated using NumPy-compatible operations to ensure compatibility with the input arrays.
+
+Here is the Python code implementing the described equation:
+
+```python
+def equation(x1, x2, x3, params):
+    return params[0] + x1 + x2 - 2 * x3
+```","def equation(x1, x2, x3, params):
+    return params[0] + x1 + x2 - 2 * x3",985,985,0,True,28.10650372505188,,3,0,success,success,4.077845773464671e-05,7.0,[-0.17265684  1.          1.          1.        ],x1 + x2 - 2*x3 - 0.172656844014814
+deepseek,deepseek-r1:8b,3,success,,,0,0,0,False,41.85724234580994,,3,0,,,,,,
+deepseek,deepseek-r1:8b,4,success,,,0,0,0,False,44.891395807266235,,3,0,,,,,,
+deepseek,deepseek-r1:8b,1,success,,,0,0,0,False,44.19814395904541,,4,0,,,,,,
+deepseek,deepseek-r1:8b,2,success,,,0,0,0,False,43.43783497810364,,4,0,,,,,,
+deepseek,deepseek-r1:8b,3,success,,,0,0,0,False,39.95567750930786,,4,0,,,,,,
+deepseek,deepseek-r1:8b,4,success,"
+To describe Newton's law of universal gravitation in logarithmic form, we use the relationship between the gravitational force, masses, and distance. The logarithmic form of the equation is affine in the input variables, as required. The constants are derived from the original gravitational constant \( G \), ensuring the equation matches the known physical law.
+
+```python
+def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    log_g = params[0]
+    return log_g + x1 + x2 - 2*x3
+```","def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    log_g = params[0]
+    return log_g + x1 + x2 - 2 * x3",547,547,0,True,31.698439836502075,,4,0,success,success,4.077845773464671e-05,7.0,[-0.17265684  1.          1.          1.        ],x1 + x2 - 2*x3 - 0.172656844014814
+deepseek,deepseek-r1:8b,1,success,,,0,0,0,False,45.74730896949768,,5,0,,,,,,
+deepseek,deepseek-r1:8b,2,success,,,0,0,0,False,43.54768943786621,,5,0,,,,,,
+deepseek,deepseek-r1:8b,3,success,,,0,0,0,False,44.45374798774719,,5,0,,,,,,
+deepseek,deepseek-r1:8b,4,success,,,0,0,0,False,45.30113077163696,,5,0,,,,,,
+deepseek,deepseek-r1:8b,1,success,,,0,0,0,False,44.25372886657715,,6,0,,,,,,
+deepseek,deepseek-r1:8b,2,success,,,0,0,0,False,44.03824234008789,,6,0,,,,,,
+deepseek,deepseek-r1:8b,3,success,,,0,0,0,False,45.677836179733276,,6,0,,,,,,
+deepseek,deepseek-r1:8b,4,success,,,0,0,0,False,45.97278547286987,,6,0,,,,,,
+deepseek,deepseek-r1:8b,1,success,,,0,0,0,False,48.26646327972412,,7,0,,,,,,
+deepseek,deepseek-r1:8b,2,success,,,0,0,0,False,48.25273156166077,,7,0,,,,,,
+deepseek,deepseek-r1:8b,3,success,"
+To address the problem of predicting gravitational force using logarithmic variables, we derive an affine equation based on Newton's law of universal gravitation. The law states that the gravitational force \( F \) between two masses \( m_1 \) and \( m_2 \) separated by a distance \( r \) is given by \( F = G \frac{m_1 m_2}{r^2} \), where \( G \) is the gravitational constant. 
+
+Taking the logarithm base 10 of",,414,414,0,False,47.67075204849243,,7,0,,,,,,
+deepseek,deepseek-r1:8b,4,success,,,0,0,0,False,46.18113589286804,,7,0,,,,,,
+deepseek,deepseek-r1:8b,1,success,,,0,0,0,False,46.95306038856506,,8,0,,,,,,
+deepseek,deepseek-r1:8b,2,success,,,0,0,0,False,45.72298216819763,,8,0,,,,,,
+deepseek,deepseek-r1:8b,3,success,,,0,0,0,False,44.64514350891113,,8,0,,,,,,
+deepseek,deepseek-r1:8b,4,success,,,0,0,0,False,43.597086668014526,,8,0,,,,,,
+deepseek,deepseek-r1:8b,1,success,,,0,0,0,False,43.90919232368469,,9,0,,,,,,
+deepseek,deepseek-r1:8b,2,success,,,0,0,0,False,44.244738817214966,,9,0,,,,,,
+deepseek,deepseek-r1:8b,3,success,,,0,0,0,False,44.64002847671509,,9,0,,,,,,
+deepseek,deepseek-r1:8b,4,success,,,0,0,0,False,44.45236563682556,,9,0,,,,,,
+deepseek,deepseek-r1:8b,1,success,,,0,0,0,False,45.05402588844299,,10,0,,,,,,
+deepseek,deepseek-r1:8b,2,success,,,0,0,0,False,44.18030381202698,,10,0,,,,,,
+deepseek,deepseek-r1:8b,3,success,,,0,0,0,False,44.48584175109863,,10,0,,,,,,
+deepseek,deepseek-r1:8b,4,success,,,0,0,0,False,45.56741786003113,,10,0,,,,,,

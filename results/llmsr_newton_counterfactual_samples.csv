@@ -1,0 +1,3448 @@
+seed,round,score,code
+0,1,-2.0067780638974195,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.""""""
+
+    # The gravitational constant in m^3 kg^-1 s^-2
+    G = 6.67430e-11
+    # Convert log10 inputs back to linear scale
+    mass1 = 10**x1
+    mass2 = 10**x2
+    distance = 10**x3
+    # Calculate the gravitational force
+    force = G * (mass1 * mass2) / (distance**2)
+    # Convert the force to log10 scale
+    log10_force = np.log10(force)
+    return log10_force"
+0,1,-165.37993306491703,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.""""""
+
+    G = params[0]  # Gravitational constant in log10 space
+    m1 = x1  # Log10 of mass 1 in kg
+    m2 = x2  # Log10 of mass 2 in kg
+    r = x3  # Log10 of separation distance in metres
+
+    # Gravitational force formula: F = G * (m1 * m2) / r^2
+    F = G * (m1 + m2) / (r * r)
+
+    return F"
+0,1,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.""""""
+    # Newton's law of universal gravitation: F = G * (m1 * m2) / r^2
+    # Converting back to linear space from log10 space
+    m1 = 10**x1
+    m2 = 10**x2
+    r = 10**x3
+    G = params[0]
+    return np.log10(G * (m1 * m2) / r**2)"
+0,1,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.""""""
+    G = params[0]
+    m1 = np.power(10, x1)
+    m2 = np.power(10, x2)
+    r = np.power(10, x3)
+    force = G * (m1 * m2) / (r ** 2)
+    return np.log10(force)"
+0,2,-2.0067780638974195,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,2,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,2,-0.38033423629187924,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,2,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with parameterized constants.""""""
+    G = params[0]  # Gravitational constant
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,3,-7.891798405317963,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = params[1]
+    m2 = params[2]
+    r = params[3]
+    F = G * (m1 + m2) / (r * r)
+    return F"
+0,3,-160.342824242636,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with correct physical relationship.""""""
+    G = params[0]
+    m1 = np.power(10, x1)
+    m2 = np.power(10, x2)
+    r = np.power(10, x3)
+    F = G * m1 * m2 / (r * r)
+    return F"
+0,3,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = np.power(10, x1)
+    m2 = np.power(10, x2)
+    r = np.power(10, x3)
+    F = G * (m1 * m2) / (r * r)
+    return np.log10(F)"
+0,3,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10**x1
+    m2 = 10**x2
+    r = 10**x3
+    F = G * (m1 * m2) / (r * r)
+    return np.log10(F)"
+0,4,-0.437949202714466,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force + params[0]"
+0,4,-0.38033423629187924,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,4,-0.38033423629187924,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,4,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,5,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return equation_v0(x1, x2, x3, params)"
+0,5,-160.342824242636,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = np.power(10, x1)
+    m2 = np.power(10, x2)
+    r = np.power(10, x3)
+    F = G * m1 * m2 / (r * r)
+    return F"
+0,5,-160.342824242636,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = np.power(10, x1)
+    m2 = np.power(10, x2)
+    r = np.power(10, x3)
+    F = G * m1 * m2 / (r * r)
+    return F"
+0,5,-160.342824242636,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = np.power(10, x1)
+    m2 = np.power(10, x2)
+    r = np.power(10, x3)
+    F = G * m1 * m2 / (r * r)
+    return F"
+0,6,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    mass1 = np.power(10, x1 * params[1] + params[2])
+    mass2 = np.power(10, x2 * params[3] + params[4])
+    distance = np.power(10, x3 * params[5] + params[6])
+    force = G * (mass1 * mass2) / (distance ** 2)
+    log10_force = np.log10(force)
+    return log10_force"
+0,6,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** (params[1] * x1 + params[2])
+    m2 = 10 ** (params[3] * x2 + params[4])
+    r = 10 ** (params[5] * x3 + params[6])
+    F = G * m1 * m2 / (r * r)
+    return F"
+0,6,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1_exp = params[1] * x1 + params[2]
+    m2_exp = params[3] * x2 + params[4]
+    m1 = np.power(10, m1_exp)
+    m2 = np.power(10, m2_exp)
+    r = np.power(10, x3)
+    F = G * m1 * m2 / (r * r)
+    return F"
+0,6,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    mass1 = np.power(10, params[1] * x1 + params[2])
+    mass2 = np.power(10, params[3] * x2 + params[4])
+    distance = np.power(10, x3)
+    force = G * (mass1 * mass2) / (distance ** 2)
+    log10_force = np.log10(force)
+    return log10_force"
+0,7,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,7,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,7,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,7,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,8,-0.38033423629187924,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,8,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    mass1 = np.power(10, params[1] * x1 + params[2])
+    mass2 = np.power(10, params[3] * x2 + params[4])
+    distance = np.power(10, x3)
+    force = G * mass1 * mass2 / (distance * distance)
+    return force"
+0,8,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = params[1] * x1 + params[2]
+    m2 = params[3] * x2 + params[4]
+    r = np.power(10, x3)
+    F = G * np.power(10, m1) * np.power(10, m2) / (r * r)
+    return F"
+0,8,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = np.power(10, params[1] * x1 + params[2])
+    m2 = np.power(10, params[3] * x2 + params[4])
+    r = np.power(10, params[5] * x3 + params[6])
+    F = G * m1 * m2 / (r * r)
+    return F"
+0,9,,"```python
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force + params[6]
+```"
+0,9,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force + params[6]"
+0,9,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force + params[6]"
+0,9,,"```python
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1] * x2 + params[2])
+    mass2 = 10 ** (params[3] * x1 + params[4] * x2 + params[5])
+    distance = 10 ** (params[6] * x1 + params[7] * x2 + params[8])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force
+```"
+0,10,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional flexibility in the distance term.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,10,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,10,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force + params[6]"
+0,10,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,11,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,11,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,11,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,11,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,12,,"```python
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force
+```"
+0,12,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,12,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,12,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,13,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameter for universal gravitational constant.""""""
+    G = params[0]
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,13,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    F = G * m1 * m2 / r ** 2
+    return np.log10(F)"
+0,13,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / (distance ** 2)
+    log10_force = np.log10(force)
+    return log10_force"
+0,13,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    return np.log10(force)"
+0,14,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,14,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,14,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,14,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,15,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,15,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,15,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,15,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters for distance scaling.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,16,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force + params[6]"
+0,16,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,16,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force + params[6]"
+0,16,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** (params[0] * x1 + params[1])
+    mass2 = 10 ** (params[2] * x2 + params[3])
+    distance = 10 ** (params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force"
+0,17,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force + params[1]"
+0,17,,"```python
+    """"""Improved version of `equation_v1` with additional parameter for logarithmic scaling.""""""
+    G = params[0]
+    mass1 = np.power(10, x1)
+    mass2 = np.power(10, x2)
+    distance = np.power(10, x3)
+    force = G * (mass1 * mass2) / (distance * distance)
+    log10_force = np.log10(force)
+    return log10_force + params[1]
+```"
+0,17,-0.437949202714466,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force + params[0]"
+0,17,-2.1175210203297337e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with better parameter handling and constants.""""""
+
+    # Constants
+    G = 6.6743e-11  # Gravitational constant in m^3 kg^-1 s^-2
+
+    # Convert log10 inputs to original scale
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+
+    # Calculate gravitational force
+    force = G * (mass1 * mass2) / (distance ** 2)
+
+    # Apply log10 transformation
+    log10_force = np.log10(force)
+
+    # Add a linear transformation for additional parameters
+    transformed_force = log10_force + params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+
+    return transformed_force"
+0,18,,"```python
+    G = params[0]
+    m1 = np.power(10, params[1] * x1 + params[2])
+    m2 = np.power(10, params[3] * x2 + params[4])
+    r = np.power(10, x3)
+    F = G * m1 * m2 / (r * r)
+    return F
+```"
+0,18,-0.3803342362918646,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    F = G * m1 * m2 / (r * r)
+    log10_F = np.log10(F)
+    return log10_F"
+0,18,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = np.power(10, params[0] * x1 + params[1])
+    mass2 = np.power(10, params[2] * x2 + params[3])
+    distance = np.power(10, params[4] * x3 + params[5])
+    force = G * (mass1 * mass2) / distance ** 2
+    return np.log10(force)"
+0,18,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = np.power(10, params[1] * x1 + params[2])
+    m2 = np.power(10, params[3] * x2 + params[4])
+    r = np.power(10, x3)
+    F = G * m1 * m2 / (r * r)
+    return F"
+0,19,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    F = G * m1 * m2 / (r * r)
+    log10_F = np.log10(F)
+    return log10_F + params[6]"
+0,19,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    F = G * m1 * m2 / (r * r)
+    log10_F = np.log10(F)
+    return log10_F + params[6]"
+0,19,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    F = G * m1 * m2 / (r * r)
+    log10_F = np.log10(F)
+    return log10_F"
+0,19,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1] * np.exp(x2))
+    m2 = np.power(10, params[2] * x2 + params[3] * np.exp(x1))
+    r = np.power(10, params[4] * x3 + params[5])
+    F = G * m1 * m2 / (r * r)
+    log10_F = np.log10(F)
+    return log10_F + params[6]"
+0,20,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    F = G * m1 * m2 / (r * r)
+    log10_F = np.log10(F)
+    return log10_F"
+0,20,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    F = G * m1 * m2 / (r * r)
+    log10_F = np.log10(F)
+    return log10_F + params[4]"
+0,20,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    F = G * m1 * m2 / (r * r)
+    log10_F = np.log10(F)
+    return log10_F"
+0,20,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    F = G * m1 * m2 / (r * r)
+    log10_F = np.log10(F)
+    return log10_F"
+0,21,-0.3803342362918646,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    F = G * m1 * m2 / (r * r)
+    log10_F = np.log10(F)
+    return log10_F"
+0,21,-2.6796664645611828e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,21,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional complexity to account for potential variations in the gravitational constant.""""""
+    G = np.power(10, params[0] * x1 + params[1])  # Log10 of gravitational constant
+    m1 = np.power(10, params[2] * x2 + params[3])  # Log10 of mass 1
+    m2 = np.power(10, params[4] * x3 + params[5])  # Log10 of mass 2
+    r = np.power(10, x3)  # Log10 of separation distance
+    F = G * m1 * m2 / (r * r)
+    log10_F = np.log10(F)
+    return log10_F"
+0,21,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    F = G * m1 * m2 / (r * r)
+    log10_F = np.log10(F)
+    return log10_F"
+0,22,-0.3803342362918646,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_squared = r ** 2
+    F = G * m1 * m2 / r_squared
+    log10_F = np.log10(F)
+    return log10_F"
+0,22,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameter for exponent.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_exponent = np.power(r, params[4])
+    F = G * m1 * m2 / r_exponent
+    log10_F = np.log10(F)
+    return log10_F"
+0,22,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameterization for better fit.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    k = np.power(10, params[4])
+    F = G * k * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,22,-0.3803342362918646,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_squared = r ** 2
+    F = G * m1 * m2 / r_squared
+    log10_F = np.log10(F)
+    return log10_F"
+0,23,-2.6796664645611828e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,23,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1] * x2 + params[2])
+    m2 = np.power(10, params[3] * x1 + params[4] * x2 + params[5])
+    r = np.power(10, params[6] * x1 + params[7] * x2 + params[8] * x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,23,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,23,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameterization.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,24,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F + params[4]"
+0,24,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameterization.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F + params[6]"
+0,24,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F + params[4]"
+0,24,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,25,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters for flexibility.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,25,-2.6796664645611828e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,25,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,25,-2.6796664645611828e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,26,-0.3803342362918646,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_squared = r ** 2
+    F = G * m1 * m2 / r_squared
+    log10_F = np.log10(F)
+    return log10_F"
+0,26,-2.6796664645611828e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,26,,"```python
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F
+```"
+0,26,-0.3803342362918646,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_squared = r ** 2
+    F = G * m1 * m2 / r_squared
+    log10_F = np.log10(F)
+    return log10_F"
+0,27,-2.1175210203297337e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+    return transformed_force"
+0,27,-2.1175210203297337e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+    return transformed_force"
+0,27,,"```python
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+    # Introduce a quadratic term to capture non-linear relationships
+    quadratic_term = params[1] * x1**2 + params[2] * x2**2 + params[3] * x3**2
+    return transformed_force + quadratic_term
+```"
+0,27,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional complexity and flexibility.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+    # Introduce a quadratic term for more complex fitting
+    transformed_force += params[4] * (x1**2 + x2**2 + x3**2)
+    return transformed_force"
+0,28,-2.6796664645611828e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,28,-2.6796664645611828e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,28,-0.3803342362918646,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_squared = r ** 2
+    F = G * m1 * m2 / r_squared
+    log10_F = np.log10(F)
+    return log10_F"
+0,28,-3.423008126626042,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_sixth = r ** 6
+    F = G * m1 * m2 / r_sixth
+    log10_F = np.log10(F)
+    return log10_F"
+0,29,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F + params[4]"
+0,29,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F + params[4]"
+0,29,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F + params[4]"
+0,29,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F + params[4]"
+0,30,-2.1175210203297337e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+    return transformed_force"
+0,30,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+    # Add an additional term for potential non-linearity
+    transformed_force += params[4] * np.sin(x1) * np.cos(x2)
+    return transformed_force"
+0,30,,"```python
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+    return transformed_force
+```"
+0,30,-2.1175210203297337e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+    return transformed_force"
+0,31,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,31,-2.6796664645611828e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,31,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with added parameters for scaling.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F) * params[4] + params[5]
+    return log10_F"
+0,31,,"```python
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F
+```"
+0,32,-0.3803342362918646,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    F = G * m1 * m2 / r ** 2
+    log10_F = np.log10(F)
+    return log10_F"
+0,32,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    # Adding a linear transformation based on parameters
+    transformed_F = log10_F + params[4] * x1 + params[5] * x2 + params[6] * x3
+    return transformed_F"
+0,32,-2.6796664645611828e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,32,-2.6796664645611828e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    r_cubed = r ** 3
+    F = G * m1 * m2 / r_cubed
+    log10_F = np.log10(F)
+    return log10_F"
+0,33,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters for better fit.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    F = G * m1 * m2 / r ** 2
+    log10_F = np.log10(F)
+    return log10_F"
+0,33,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters for better fit.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, params[4] * x3 + params[5])
+    F = G * m1 * m2 / r ** 2
+    log10_F = np.log10(F)
+    return log10_F"
+0,33,,"```python
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    F = G * m1 * m2 / r ** 2
+    log10_F = np.log10(F)
+    return log10_F
+```"
+0,33,-0.3803342362918646,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = np.power(10, params[0] * x1 + params[1])
+    m2 = np.power(10, params[2] * x2 + params[3])
+    r = np.power(10, x3)
+    F = G * m1 * m2 / r ** 2
+    log10_F = np.log10(F)
+    return log10_F"
+0,34,-0.2582707316970654,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters and a different transformation.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1**2 + params[2] * x2**2 + params[3] * x3**2
+    return transformed_force"
+0,34,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[1] * x1 + params[2] * x2 + params[3] * x3
+    return transformed_force"
+0,34,-2.1175210203297337e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+    return transformed_force"
+0,34,-2.1175210203297337e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+    return transformed_force"
+0,35,-0.38856231011108394,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional transformation.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force * (1 + params[0] * x1 + params[1] * x2 + params[2] * x3)
+    return transformed_force"
+0,35,-1.0733545401778097e-11,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force * params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+    return transformed_force"
+0,35,-2.1175406684557193e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] * x1 + params[1] * x2 + params[2] * x3 + params[3]
+    return transformed_force"
+0,35,-0.3123088607861036,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] * (1 + np.sin(params[1] * x1)) * (1 + np.cos(params[2] * x2)) * np.exp(params[3] * x3)
+    return transformed_force"
+0,36,-0.437949202714466,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force + params[0]"
+0,36,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameterization for better fit.""""""
+    G = params[0]
+    m1 = np.power(10, x1)
+    m2 = np.power(10, x2)
+    r = np.power(10, x3)
+    F = G * m1 * m2 / (r * r)
+    return np.log10(F) + params[1]"
+0,36,-0.437949202714466,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with parameter optimization.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force + params[0]"
+0,36,-0.437949202714466,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    return log10_force + params[0]"
+0,37,-2.1175210203297337e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * np.log10(mass1) + params[2] * np.log10(mass2) + params[3] * np.log10(distance)
+    return transformed_force"
+0,37,-0.05014007509444589,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1 * x2 + params[2] * x2 * x3 + params[3] * x3 * x1
+    return transformed_force"
+0,37,-2.1175210203297337e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+    return transformed_force"
+0,37,-2.1175406684557193e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] * np.log10(mass1) + params[1] * np.log10(mass2) + params[2] * np.log10(distance) + params[3]
+    return transformed_force"
+0,38,-0.03509112112370323,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] * np.sin(x1) + params[1] * np.cos(x2) + params[2] * np.tan(x3) + params[3]
+    return transformed_force"
+0,38,-0.05014007509453457,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] * x1 * x2 + params[1] * x2 * x3 + params[2] * x3 * x1 + params[3]
+    return transformed_force"
+0,38,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional polynomial terms for better fitting.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] * x1 + params[1] * x2 + params[2] * x3 + params[3] * x1**2 + params[4] * x2**2 + params[5] * x3**2 + params[6] * x1 * x2 + params[7] * x1 * x3 + params[8] * x2 * x3 + params[9]
+    return transformed_force"
+0,38,-0.03862267408118795,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] * x1 + params[1] * x2 * x3 + params[2] * (x1 ** 2 + x2 ** 2 + x3 ** 2) + params[3]
+    return transformed_force"
+0,39,-0.2885159638127364,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] * x1 + params[1] * x2 + params[2] * x3
+    return transformed_force"
+0,39,-0.3754214045308483,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] * (x1 + x2 + x3) + params[1] * x1 * x2 + params[2] * x2 * x3 + params[3] * x1 * x3
+    return transformed_force"
+0,39,-2.1175406684557193e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] * x1 + params[1] * x2 + params[2] * x3 + params[3]
+    return transformed_force"
+0,39,,"```python
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] * x1 + params[1] * x2 + params[2] * x3 + params[3]
+    return transformed_force
+```"
+0,40,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional polynomial terms for better fit.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force * params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3 + \
+                        params[4] * x1 ** 2 + params[5] * x2 ** 2 + params[6] * x3 ** 2 + \
+                        params[7] * x1 * x2 + params[8] * x1 * x3 + params[9] * x2 * x3
+    return transformed_force"
+0,40,-2.1175210203297337e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+    return transformed_force"
+0,40,-0.362873241888425,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force * params[0] + params[1] * x1 ** 2 + params[2] * x2 ** 2 + params[3] * x3 ** 2
+    return transformed_force"
+0,40,-2.1175210203297337e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** 2
+    log10_force = np.log10(force)
+    transformed_force = log10_force + params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+    return transformed_force"
+1,1,-149.42626862188231,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.""""""
+    G = params[0]  # Gravitational constant
+    return G * x1 * x2 / x3**2"
+1,1,-160.342824242636,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.""""""
+    G = params[0]  # Gravitational constant in log10(N*m^2/kg^2)
+    m1 = 10**x1    # Mass 1 in kg
+    m2 = 10**x2    # Mass 2 in kg
+    r = 10**x3     # Separation distance in metres
+    return G * (m1 * m2) / r**2"
+1,1,-2.0067780638974195,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.""""""
+
+    # Gravitational constant in m^3 kg^-1 s^-2
+    G = 6.67430e-11
+
+    # Convert log10 values back to linear scale
+    m1 = 10**x1
+    m2 = 10**x2
+    r = 10**x3
+
+    # Calculate gravitational force using Newton's law of universal gravitation
+    force = G * (m1 * m2) / (r**2)
+
+    # Convert force back to log10 space
+    return np.log10(force)"
+1,1,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.""""""
+
+    G = 6.67430e-11  # Gravitational constant in m^3 kg^-1 s^-2
+    # Calculate the gravitational force in Newtons using the formula F = G * (m1 * m2) / r^2
+    # Convert log10 inputs back to linear space
+    m1 = 10**x1
+    m2 = 10**x2
+    r = 10**x3
+    force = params[0] * G * (m1 * m2) / r**2
+    # Convert the force back to log10 space
+    log_force = np.log10(force)
+    return log_force"
+1,2,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    return log_force"
+1,2,-165.5658592359805,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return force"
+1,2,,"```python
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    log_force = np.log10(force) + params[1] * x1 + params[2] * x2 + params[3] * x3
+    return log_force
+```"
+1,2,-0.437949202714466,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    return log_force + params[1]"
+1,3,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    return log_force"
+1,3,-165.5658592359805,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return force"
+1,3,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    return log_force"
+1,3,-165.5658592359805,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return force"
+1,4,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,4,-2.0067780638974195,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,4,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,4,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,5,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameter for distance sensitivity.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / (r ** 2 + params[1])
+    log_force = np.log10(force)
+    return log_force"
+1,5,,"```python
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    return log_force
+```"
+1,5,-182.96571981066717,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2 + params[1] * (m1 + m2) * params[2] / r ** 3
+    log_force = np.log10(force)
+    return log_force"
+1,5,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    return log_force"
+1,6,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,6,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,6,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,6,-2.0067780638974195,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,7,-2.0067780638974195,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,7,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,7,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,7,-2.0067780638974195,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,8,-0.4379492027163255,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    # Add a constant term to account for any offset in the observations
+    adjusted_log_force = log_force + params[1]
+    return adjusted_log_force"
+1,8,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    return log_force"
+1,8,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameter for gravitational constant scaling.""""""
+    G = params[0] * 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    return log_force"
+1,8,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    return log_force"
+1,9,-0.41917450956163776,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters for scaling and shifting.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    return scaled_log_force"
+1,9,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    return log_force"
+1,9,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    return log_force"
+1,9,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameter for the gravitational constant.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    return log_force"
+1,10,,"```python
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    return scaled_log_force + params[3]
+```"
+1,10,-0.41917450956163776,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    return scaled_log_force"
+1,10,-0.41917450956163776,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    return scaled_log_force"
+1,10,-0.41917450956388075,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    offset = params[3]
+    return scaled_log_force + offset"
+1,11,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    normalized_log_force = (scaled_log_force - params[3]) / (params[4] - params[3])
+    return normalized_log_force"
+1,11,-0.41917450956388075,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    shifted_scaled_log_force = scaled_log_force + params[3]
+    return shifted_scaled_log_force"
+1,11,-0.41917450956388075,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters for better flexibility.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    shifted_scaled_log_force = scaled_log_force + params[3]
+    return shifted_scaled_log_force"
+1,11,,"```python
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    transformed_log_force = params[3] * scaled_log_force
+    return transformed_log_force
+```"
+1,12,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,12,-95.3744604508551,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters for flexibility.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2 + params[1] * (m1 + m2) / r
+    return force"
+1,12,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with a more accurate representation of gravitational force and a simplified approach.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,12,-95.3744604508551,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2 + params[1] * (m1 + m2) / r
+    return force"
+1,13,-0.437949202714466,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force) + params[0]"
+1,13,-0.437949202714466,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force) + params[0]"
+1,13,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,13,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,14,-0.41917450956388075,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    bias = params[3]
+    return scaled_log_force + bias"
+1,14,-165.5658592410311,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters for flexibility.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    final_force = np.power(10, scaled_log_force)
+    return final_force"
+1,14,-0.41917450956388075,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameter for offset.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2] + params[3]
+    return scaled_log_force"
+1,14,,"```python
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    transformed_force = params[3] * scaled_log_force
+    return transformed_force
+```"
+1,15,-0.41917450956388075,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    offset_log_force = scaled_log_force + params[3]
+    return offset_log_force"
+1,15,-0.41917450956388075,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    biased_log_force = scaled_log_force + params[3]
+    return biased_log_force"
+1,15,-0.41917450956388075,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    shifted_scaled_log_force = scaled_log_force + params[3]
+    return shifted_scaled_log_force"
+1,15,-0.41275764390272907,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    scaled_log_force += params[3] * np.sin(params[0] * x1 + params[1] * x2 + params[2] * x3)
+    return scaled_log_force"
+1,16,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,16,-0.4379492034055505,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[0])"
+1,16,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,16,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,17,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,17,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,17,-1.3776664817759159e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters for flexibility.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,17,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,18,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    scaled_force = params[4] * force
+    return np.log10(scaled_force)"
+1,18,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[4] * log_force + params[5]
+    return scaled_log_force"
+1,18,-0.2885159638057328,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,18,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameter scaling.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[4] * log_force + params[5]
+    return scaled_log_force"
+1,19,-1.3776664817759159e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,19,-1.3776664817759159e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,19,-1.3776664817759159e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,19,,"```python
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(params[3] * force)
+```"
+1,20,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    scaled_log_force += params[3] * np.sin(params[0] * x1 + params[1] * x2 + params[2] * x3)
+    scaled_log_force += params[4] * np.cos(params[0] * x1 + params[1] * x2 + params[2] * x3)
+    return scaled_log_force"
+1,20,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    oscillatory_term = params[3] * np.sin(params[0] * x1 + params[1] * x2 + params[2] * x3)
+    scaled_log_force += params[4] * oscillatory_term ** 2
+    return scaled_log_force"
+1,20,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional polynomial terms for non-linear fit.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    scaled_log_force += params[3] * np.sin(params[0] * x1 + params[1] * x2 + params[2] * x3)
+    # Adding polynomial terms for non-linear fit
+    scaled_log_force += params[4] * x1**2 + params[5] * x2**2 + params[6] * x3**2
+    scaled_log_force += params[7] * x1 * x2 + params[8] * x2 * x3 + params[9] * x3 * x1
+    return scaled_log_force"
+1,20,,"```python
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[1] * log_force + params[2]
+    scaled_log_force += params[3] * np.sin(params[0] * x1 + params[1] * x2 + params[2] * x3)
+    scaled_log_force += params[4] * np.cos(params[0] * x1 * x2 + params[1] * x2 * x3 + params[2] * x3 * x1)
+    return scaled_log_force
+```"
+1,21,-0.2885159638057328,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,21,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameterization.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[4] * log_force + params[5]
+    scaled_log_force += params[6] * np.sin(params[0] * x1 + params[1] * x2 + params[2] * x3)
+    return scaled_log_force"
+1,21,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,21,-1.3732558520609533e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3])"
+1,22,-0.2885159638057328,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,22,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,22,-1.3743108972522617e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,22,-0.2885159638057328,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,23,-3.125730118892859e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional physical constraints.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,23,-1.3776664817759159e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,23,-1.3743108972522617e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,23,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,24,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameter scaling.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    scaled_force = force * params[3]
+    log_scaled_force = np.log10(scaled_force)
+    adjusted_log_force = params[4] * log_scaled_force + params[5]
+    return adjusted_log_force"
+1,24,-1.3732558520609533e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3])"
+1,24,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3] + params[4] * np.sin(params[0] * x1 + params[1] * x2 + params[2] * x3))"
+1,24,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional scaling and transformation.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[3] * log_force
+    scaled_log_force += params[4] * np.sin(params[0] * x1 + params[1] * x2 + params[2] * x3)
+    scaled_log_force += params[5] * np.cos(params[0] * x1 - params[1] * x2 + params[2] * x3)
+    return scaled_log_force"
+1,25,-3.125730118892859e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,25,-3.125730118892859e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,25,-3.125730118892859e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,25,,"```python
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))
+```"
+1,26,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3] * x1 * x2 * x3)"
+1,26,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3] + params[4])"
+1,26,-1.4437582552477725e-11,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3] * r)"
+1,26,-1.3732558520609533e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3])"
+1,27,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[3] * log_force + params[4]
+    scaled_log_force += params[5] * np.sin(params[0] * x1 + params[1] * x2 + params[2] * x3)
+    return scaled_log_force"
+1,27,,"```python
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    scaled_force = params[3] * force
+    return np.log10(scaled_force + params[4] * np.sin(params[0] * x1 + params[1] * x2 + params[2] * x3))
+```"
+1,27,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[3] * log_force
+    scaled_log_force += params[4] * np.sin(params[0] * x1 + params[1] * x2 + params[2] * x3)
+    return scaled_log_force"
+1,27,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3] + params[4] * np.sin(params[0] * x1 + params[1] * x2 + params[2] * x3))"
+1,28,-1.0408112939275334e-13,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[3] * log_force
+    return scaled_log_force"
+1,28,-0.2885159638057328,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,28,-1.0408112939275334e-13,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[3] * log_force
+    return scaled_log_force"
+1,28,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    scaled_log_force = params[3] * log_force + params[4]
+    return scaled_log_force"
+1,29,-1.3743108972522617e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,29,-1.3732558520609533e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3])"
+1,29,-3.370232612222435e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3] * r ** 3)"
+1,29,-1.3732558520609533e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3])"
+1,30,-0.4379492034055505,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[0])"
+1,30,-1.3732558520609533e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameter for force coefficient.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force_coeff = params[3]
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * force_coeff)"
+1,30,-3.130169257276266e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,30,-1.3732558520609533e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3])"
+1,31,-3.125730118892859e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,31,-3.125730118892859e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,31,-3.125730118892859e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,31,-3.130169257276266e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,32,-0.2885159638126155,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,32,-0.0023241166280389227,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20) * params[3])"
+1,32,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3] + params[4])"
+1,32,-3.130169257276266e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,33,-3.130169257276266e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,33,,"```python
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))
+```"
+1,33,,"```python
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))
+```"
+1,33,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    force_log10 = np.log10(np.maximum(force, 1e-20))
+    # Add a correction term to improve the fit
+    correction_term = params[4] * (x1**2 + x2**2 + x3**2)
+    return force_log10 + correction_term"
+1,34,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameter scaling for robustness.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    scaled_force = params[3] * force
+    return np.log10(scaled_force * params[4])"
+1,34,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with parameterized gravitational constant.""""""
+    G = params[0]
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,34,-1.3732558520609533e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3])"
+1,34,-5.3751448310790365e-11,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force) + params[3]"
+1,35,,"```python
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * m1 * m2 / r ** 2
+    log_force = np.log10(force)
+    return params[3] * log_force
+```"
+1,35,-1.3743108972522617e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,35,-1.3732558520609533e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3])"
+1,35,-0.5532177583444146,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with a more straightforward approach.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1)
+    m2 = 10 ** (x2)
+    r = 10 ** (x3)
+    force = G * (m1 * m2) / r ** 2
+    scaled_log_force = params[0] * np.log10(force)
+    return scaled_log_force"
+1,36,-0.4379492034055505,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[0])"
+1,36,-1.3732558520609533e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3])"
+1,36,-1.3743108972522617e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(force)"
+1,36,-1.3732558520609533e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3])"
+1,37,,"```python
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))
+```"
+1,37,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional checks and adjustments.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    # Ensure the force is positive to avoid log(0) or log(negative)
+    force = np.maximum(force, 1e-20)
+    # Scale the force by a parameter and take the log base 10
+    return np.log10(force * params[4])"
+1,37,-0.7283912247176418,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional regularization and improved parameter handling.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[1])
+    m2 = 10 ** (x2 * params[2])
+    r = 10 ** (x3 * params[3])
+    force = params[0] * G * (m1 * m2) / r ** 2
+    regularization = np.log10(1 + np.sum(params ** 2))
+    return np.log10(np.maximum(force, 1e-20)) - regularization"
+1,37,-3.124506836884093e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional adjustments for numerical stability.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force * params[3], 1e-20))"
+1,38,-3.130169257276266e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,38,-3.130169257276266e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,38,-3.130169257276266e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,38,-3.130169257276266e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,39,-2.9752491385642072e-12,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with added regularization.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force * params[3], 1e-20)) + 0.01 * np.sum(params ** 2)"
+1,39,-3.124506836884093e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force * params[3], 1e-20))"
+1,39,-0.2885159638126155,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,39,-3.124506836884093e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force * params[3], 1e-20))"
+1,40,-0.2885159638126155,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,40,-3.130169257276266e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = params[3] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,40,-0.4379492034133866,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = params[0] * G * (m1 * m2) / r ** 2
+    return np.log10(np.maximum(force, 1e-20))"
+1,40,-1.3732558520609533e-14,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    m1 = 10 ** (x1 * params[0])
+    m2 = 10 ** (x2 * params[1])
+    r = 10 ** (x3 * params[2])
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force * params[3])"
+2,1,-24.290600515721298,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.""""""
+    return params[0] * (params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,1,-145.7330424748973,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.""""""
+    return params[0] * x1 * x2 / x3"
+2,1,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Improved version of `equation_v0` to represent the gravitational force between two bodies (log10 of force in N).
+
+    Args:
+        x1: A numpy array representing observations of log10 of mass 1 in kg.
+        x2: A numpy array representing observations of log10 of mass 2 in kg.
+        x3: A numpy array representing observations of log10 of separation distance in metres.
+        params: Array of numeric constants or parameters to be optimized
+
+    Return:
+        A numpy array representing log10 of gravitational force in newtons as the result of applying the mathematical function to the inputs.
+    """"""
+    G = params[0]  # Gravitational constant (in log10 space)
+    m1 = np.power(10, x1)  # Mass 1 in kg
+    m2 = np.power(10, x2)  # Mass 2 in kg
+    r = np.power(10, x3)  # Separation distance in metres
+    force = G * m1 * m2 / r**2  # Gravitational force
+    return np.log10(force)"
+2,1,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.""""""
+
+    # Calculate the gravitational force using Newton's law of universal gravitation in log10 space
+    G = params[0]  # Gravitational constant in log10 space
+    m1 = 10**x1  # Mass 1 in kg
+    m2 = 10**x2  # Mass 2 in kg
+    r = 10**x3  # Separation distance in meters
+    force = G * (m1 * m2) / (r**2)  # Gravitational force in Newtons
+    return np.log10(force)"
+2,2,-149.42626862188231,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with a more accurate representation of gravitational force.""""""
+    return params[0] * x1 * x2 / x3**2"
+2,2,-149.42626862188231,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * x1 * x2 / x3**2"
+2,2,-149.42626862188231,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` that incorporates the physical relationship of gravitational force.""""""
+    return params[0] * x1 * x2 / x3**2"
+2,2,-145.7330424748973,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * x1 * x2 / x3"
+2,3,-129.1640109088352,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (params[1] * x1 + params[2] * x2) / (x3 ** 2)"
+2,3,-24.290600515721298,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,3,-36.83336306099873,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (x1 + x2 + x3)"
+2,3,-115.74900193640869,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.power(10, params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,4,-115.74900193640869,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.power(10, params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,4,-115.74900193640869,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.power(10, params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,4,-115.74900193640869,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.power(10, params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,4,-115.74900193640869,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (10 ** (params[1] * x1 + params[2] * x2 + params[3] * x3))"
+2,5,-115.74900193640869,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * 10 ** (params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,5,-115.74900193640869,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * 10 ** (params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,5,-36.83336306099873,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (x1 + x2 + x3)"
+2,5,-36.83336306099873,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (x1 + x2 + x3)"
+2,6,-152.59037976239838,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (x1**params[1] * x2**params[2] * x3**params[3])"
+2,6,-165.37993306491703,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (x1 + x2) / x3**2"
+2,6,-149.42626862188231,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * x1 * x2 / (x3 ** 2)"
+2,6,-149.42626862188226,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (x1 * x2 / x3**2)"
+2,7,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,7,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,7,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,7,-165.5658592354193,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (params[1] * x1 + params[2] * x2 + params[3] * x3) ** 2"
+2,8,-160.342824242636,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]  # Gravitational constant in log10 space
+    m1 = 10**x1  # Mass 1 in kg
+    m2 = 10**x2  # Mass 2 in kg
+    r = 10**x3   # Separation distance in meters
+    return G * (m1 * m2) / r**2"
+2,8,-0.06461975883248795,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1) * np.exp(params[2] * x2) * np.exp(params[3] * x3)"
+2,8,-5.391699335137814,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3))"
+2,8,-24.290600515721298,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,9,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with a logarithmic transformation.""""""
+    return params[0] * np.log10(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,9,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,9,-152.59037976239838,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (x1 ** params[1]) * (x2 ** params[2]) * (x3 ** params[3])"
+2,9,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,10,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with a polynomial term for better fit.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3 + params[4] * x1**2 + params[5] * x2**2 + params[6] * x3**2)"
+2,10,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,10,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,10,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,11,-4.882114627996157,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 * x3)"
+2,11,-73.68222362861849,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (x1 + x2 + x3) ** params[1]"
+2,11,-0.06406682073352117,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 + params[3] * x3)"
+2,11,-2.628342599627413,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3)) + params[2] * x3**2"
+2,12,-22.349485970077286,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (params[1] * x1 + params[2] * x2) / (1 + params[3] * x3)"
+2,12,-2575867007.868395,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.power(x1 + x2 + x3, params[1]) * np.exp(params[2] * (x1 * x2 + x2 * x3 + x3 * x1))"
+2,12,-73.68222362861849,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.power(x1 + x2 + x3, params[1])"
+2,12,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.log10(params[1] * (params[2] * x1 + params[3] * x2 + x3))"
+2,13,-73.90604378379868,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.sin(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,13,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with polynomial terms added to capture more complex relationships.""""""
+    term1 = params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)
+    term2 = params[4] * x1**2 + params[5] * x2**2 + params[6] * x3**2
+    term3 = params[7] * x1 * x2 + params[8] * x2 * x3 + params[9] * x3 * x1
+    return term1 + term2 + term3"
+2,13,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with polynomial terms.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3 + params[4] * x1**2 + params[5] * x2**2 + params[6] * x3**2)"
+2,13,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with an additional power function to capture non-linear relationships.""""""
+    return params[0] * np.power(np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3), params[4])"
+2,14,-3.2250361372540994,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 * x3 + params[3] * x3**2)"
+2,14,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3 + params[4] * x1 * x2 + params[5] * x1 * x3 + params[6] * x2 * x3)"
+2,14,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,14,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (params[1] * x1 + params[2] * x2 + params[3] * x3) ** params[4]"
+2,15,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3) * (1 + params[4] * x1 * x2 * x3)"
+2,15,-4.548244213390794,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 * x3 + params[3] * x1)"
+2,15,-2.538494599967668,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 + params[3] * x3**2)"
+2,15,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3 + params[4] * x1 * x2 * x3)"
+2,16,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3)) + params[2] * x3 ** 2 + params[3] * np.log10(x1 * x2)"
+2,16,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3)) + params[2] * x3 ** 2 + params[3] * np.log10(x1 * x2)"
+2,16,-2.609461572026052,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3)) + params[2] * x3 ** 2 + params[3] * x1 * x2"
+2,16,-2.609461572026052,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3)) + params[2] * x3 ** 2 + params[3] * x1 * x2"
+2,17,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3)) + params[2] * np.log10(x3 + params[3]) + params[4] * x1 * x2"
+2,17,-0.06461975883248795,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1) * np.exp(params[2] * x2) * np.exp(params[3] * x3)"
+2,17,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3) + params[4] * x1 * x3 + params[5] * x2 * x3"
+2,17,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3) + params[4] * x3 ** 3"
+2,18,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,18,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,18,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,18,-118.56883565483648,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * x1 * x2 * x3"
+2,19,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3 + params[4] * x1 * x2 * x3)"
+2,19,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3 + params[4] * x1 * x3)"
+2,19,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 + params[3] * x3 ** 2 + params[4] * np.log(x1 + x2 + x3))"
+2,19,-2.538494599967668,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 + params[3] * x3 ** 2)"
+2,20,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,20,-0.06406682073279259,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * x1 * x2)"
+2,20,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,20,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,21,-2.535381203775727,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 * x3 + params[3] * x3 ** 2)"
+2,21,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 + params[3] * x3 ** 2 + params[4] * x1 * x3 + params[5] * x2 * x3)"
+2,21,-2.538494599967668,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 + params[3] * x3 ** 2)"
+2,21,-2.538494599967668,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 + params[3] * x3 ** 2)"
+2,22,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 * x3 + params[3] * x3 ** 2) + params[4] * np.log10(x1 * x2)"
+2,22,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 * x3 + params[3] * x3 ** 2) * (1 + params[4] * (x1 - x2))"
+2,22,-2.535381203775727,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 * x3 + params[3] * x3 ** 2)"
+2,22,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 * x3 + params[3] * x3 ** 2 + params[4] * x1 ** 2 * x2 ** 2)"
+2,23,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,23,-2.0099715627707133,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3 ** 2)"
+2,23,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,23,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,24,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3 + params[4] * x1 * x2 * x3)"
+2,24,-0.06406682073285562,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 + x2))"
+2,24,-0.6887564667334626,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 ** 2 + x2 ** 2))"
+2,24,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3 + params[4] * x1 * x2 * x3)"
+2,25,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,25,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,25,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * np.log(x3))"
+2,25,-160.342824242636,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with a more accurate representation of gravitational force.""""""
+    G = params[0]  # Gravitational constant in log10 units
+    m1 = 10 ** x1  # Mass 1 in kg
+    m2 = 10 ** x2  # Mass 2 in kg
+    r = 10 ** x3   # Separation distance in meters
+    return G * m1 * m2 / r**2"
+2,26,-2.6094615720262886,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3)) + params[2] * x1 * x2 + params[3] * x3 ** 2"
+2,26,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 + params[3] * x3 ** 2) + params[4] * np.log10(x1 * x2 * x3)"
+2,26,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 + params[3] * x3 ** 2) + params[4] * x1 ** 2 + params[5] * x2 ** 2"
+2,26,-2.538494599967668,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2 + x3) + params[2] * x1 * x2 + params[3] * x3 ** 2)"
+2,27,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,27,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,27,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,27,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3 + params[4] * x1 * x2 + params[5] * x2 * x3 + params[6] * x1 * x3)"
+2,28,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,28,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,28,-0.05623348200474295,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3))"
+2,28,-0.05623348200474295,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3))"
+2,29,-0.047199021883915414,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3))"
+2,29,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3) + params[4] * x1 * x2 * x3)"
+2,29,-0.047199021883915414,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x3 * x2))"
+2,29,-0.047199021883915414,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3))"
+2,30,-0.047199021883915414,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3))"
+2,30,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional polynomial terms.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3) + 
+                             params[4] * x1**2 + params[5] * x2**2 + params[6] * x3**2 + params[7] * x1 * x2 * x3**2)"
+2,30,-0.05623348200474295,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3))"
+2,30,-1.2750845234935604,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    term1 = params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3))
+    term2 = params[0] * np.exp(params[1] * (x1 + x3) + params[2] * x2 + params[3] * (x1 * x3 + x1 * x2 + x2 * x3 + x1 * x2 * x3))
+    term3 = params[0] * np.exp(params[1] * (x2 + x3) + params[2] * x1 + params[3] * (x2 * x3 + x1 * x2 + x1 * x3 + x1 * x2 * x3))
+    return term1 + term2 + term3"
+2,31,-0.047199021883915414,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3))"
+2,31,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3) + params[4] * np.sin(x1 + x2 + x3))"
+2,31,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3 + params[4] * (x1**2 + x2**2 + x3**2))"
+2,31,-0.05623348200474295,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3))"
+2,32,-0.047199021883915414,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3))"
+2,32,-0.693766643116,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3 + x1**2 + x2**2 + x3**2))"
+2,32,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3) + params[4] * x1**2 + params[5] * x2**2 + params[6] * x3**2)"
+2,32,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    term1 = params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3))
+    term2 = params[4] * np.log10(x1 * x2 * x3)
+    return term1 + term2"
+2,33,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3) + params[4] * x1 * x2 * x3)"
+2,33,-0.047199021883915414,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3))"
+2,33,-0.047199021883915414,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3))"
+2,33,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3) + params[4] * (x1 * x2 * x3))"
+2,34,-0.064619758832512,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3)"
+2,34,-0.06406682073287694,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2))"
+2,34,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * np.log10(x1 * x2 * x3))"
+2,34,-0.05623348200474295,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3))"
+2,35,-0.047199021883915414,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x3 * x2))"
+2,35,-0.047199021883915414,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x3 * x2))"
+2,35,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3) + params[4] * x1 * x2 * x3)"
+2,35,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3) + params[4] * (x1 * x2 * x3))"
+2,36,-52.58119631081311,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3) + params[3] * (x1 * x2 + x1 * x3 + x2 * x3)"
+2,36,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3) + params[3] * (x1 * x2 + x1 * x3 + x2 * x3) + params[4] * (x1 * x2 * x3)"
+2,36,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3)) + params[4] * x1 * x2 * x3"
+2,36,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3) + params[3] * (x1 * x2 + x1 * x3 + x2 * x3) + params[4] * x1 * x2 * x3"
+2,37,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3 + params[4] * x1 * x2 * x3)"
+2,37,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3 + params[4] * x1 * x2 * x3)"
+2,37,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * x1 + params[2] * x2 + params[3] * x3 + params[4] * x1 * x2 * x3)"
+2,37,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * np.sqrt(x1 * x2))"
+2,38,-0.693766643116,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3 + x1**2 + x2**2 + x3**2))"
+2,38,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional interaction term.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3) + params[4] * (x1**2 * x2 + x1 * x2**2 + x1**2 * x3 + x1 * x3**2 + x2**2 * x3 + x2 * x3**2))"
+2,38,,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3) + params[4] * (x1 * x2 * x3) ** 2)"
+2,38,-0.693766643116,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3 + x1**2 + x2**2 + x3**2))"
+2,39,-0.0551865289786777,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x2 * x3))"
+2,39,-0.06595720680222522,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x3 ** 2))"
+2,39,-0.05623348200474295,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3))"
+2,39,-0.05966325810279916,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 ** 2 + x2 ** 2) * x3)"
+2,40,-0.047199021883915414,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3))"
+2,40,-0.047199021883915414,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3))"
+2,40,-0.693766643116,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3 + x1**2 + x2**2 + x3**2))"
+2,40,-0.693766643116,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * np.exp(params[1] * (x1 + x2) + params[2] * x3 + params[3] * (x1 * x2 + x1 * x3 + x2 * x3 + x1 * x2 * x3 + x1**2 + x2**2 + x3**2))"

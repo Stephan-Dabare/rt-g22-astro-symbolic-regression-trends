@@ -1,0 +1,2 @@
+recovery_rate,nmse,r2,extrapolation_nmse,complexity,constant_error_pct,nmse_std,distinct_equations,runtime_s,equations_tried,method,equation,condition
+0.0,4.620674954632957e-06,0.9999953793250453,0.1450524127378673,34.0,,,2.0,454.44,160.0,llmsr,newton,llmsr_newton

@@ -1,0 +1,2 @@
+model,seed,model_name,runtime_s,equations_tried,successful_extractions,successful_executions,successful_fits,total_llm_calls,recovered,exponents_ok,intercept_ok,fitted_k1,fitted_k2,fitted_k3,fitted_b,G_estimated,G_relative_error_pct,nmse,r2,extrapolation_nmse,complexity,mean_response_length,mean_think_length,best_expression,quick_mode
+llama,0,llama3.1:8b,166.5781285762787,6,6,6,4,40,False,False,False,0.0,0.0,0.0,-3.8064247795714627,1.5616194892879708e-14,99.9766024978007,1.0015882474351214,-0.001588247435121648,1.0087544067461502,1,720.475,0.0,-3.80642477957146,True

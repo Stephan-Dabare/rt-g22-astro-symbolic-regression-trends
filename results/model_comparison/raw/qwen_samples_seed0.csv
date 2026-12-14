@@ -1,0 +1,215 @@
+model,model_name,sample_number,status,raw_response,code,raw_response_length,response_length,think_length,extracted,request_runtime_s,error,iteration,seed,fit_status,symbolic_status,mse,complexity,params,expression
+qwen,qwen2.5-coder:7b,1,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+```","def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3",119,119,0,True,32.45264410972595,,1,0,success,success,2.887256233508936e-05,11,[-0.17513042  0.99861983  0.99911006 -1.99494509],0.998619828240864*x1 + 0.999110059933913*x2 - 1.99494508838504*x3 - 0.175130416405414
+qwen,qwen2.5-coder:7b,2,success,"```python
+def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+```","def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3",197,197,0,True,1.2175545692443848,,1,0,success,success,2.887256233508936e-05,11,[-0.17513042  0.99861983  0.99911006 -1.99494509],0.998619828240864*x1 + 0.999110059933913*x2 - 1.99494508838504*x3 - 0.175130416405414
+qwen,qwen2.5-coder:7b,3,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+```","def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3",119,119,0,True,0.8610436916351318,,1,0,success,success,2.887256233508936e-05,11,[-0.17513042  0.99861983  0.99911006 -1.99494509],0.998619828240864*x1 + 0.999110059933913*x2 - 1.99494508838504*x3 - 0.175130416405414
+qwen,qwen2.5-coder:7b,4,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+```","def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3",119,119,0,True,0.8502891063690186,,1,0,success,success,2.887256233508936e-05,11,[-0.17513042  0.99861983  0.99911006 -1.99494509],0.998619828240864*x1 + 0.999110059933913*x2 - 1.99494508838504*x3 - 0.175130416405414
+qwen,qwen2.5-coder:7b,1,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,1.1840450763702393,,2,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,2,success,"```python
+def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+```","def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3",197,197,0,True,1.2130403518676758,,2,0,success,success,2.887256233508936e-05,11,[-0.17513042  0.99861983  0.99911006 -1.99494509],0.998619828240864*x1 + 0.999110059933913*x2 - 1.99494508838504*x3 - 0.175130416405414
+qwen,qwen2.5-coder:7b,3,success,"```python
+def equation(x1, x2, x3, params):
+    return 0.998619828240864 * x1 + 0.999110059933913 * x2 - 1.99494508838504 * x3 - 0.175130416405414
+```","def equation(x1, x2, x3, params):
+    return 0.998619828240864 * x1 + 0.999110059933913 * x2 - 1.99494508838504 * x3 - 0.175130416405414",150,150,0,True,1.8151679039001465,,2,0,success,success,2.8872562335090545e-05,11,[1. 1. 1. 1.],0.998619828240864*x1 + 0.999110059933913*x2 - 1.99494508838504*x3 - 0.175130416405414
+qwen,qwen2.5-coder:7b,4,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,0.8341805934906006,,2,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,1,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 + params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 + params[2] * x3 + params[3]",119,119,0,True,1.1781132221221924,,3,0,success,success,2.8872562334321402e-05,11,[ 0.99861983  0.99911006 -1.99494509 -0.17513042],0.998619827954361*x1 + 0.999110059916357*x2 - 1.99494508811475*x3 - 0.175130416444033
+qwen,qwen2.5-coder:7b,2,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+```","def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3",119,119,0,True,0.8643894195556641,,3,0,success,success,2.887256233508936e-05,11,[-0.17513042  0.99861983  0.99911006 -1.99494509],0.998619828240864*x1 + 0.999110059933913*x2 - 1.99494508838504*x3 - 0.175130416405414
+qwen,qwen2.5-coder:7b,3,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,0.8356447219848633,,3,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,4,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,0.8397939205169678,,3,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,1,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,1.1862542629241943,,4,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,2,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,0.8360459804534912,,4,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,3,success,"```python
+def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",197,197,0,True,1.2029097080230713,,4,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,4,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,0.8449556827545166,,4,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,1,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,1.1829307079315186,,5,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,2,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,0.8575286865234375,,5,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,3,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] + params[1]*x1 + params[2]*x2 + params[3]*x3
+```","def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3",113,113,0,True,0.8080706596374512,,5,0,success,success,2.887256233508936e-05,11,[-0.17513042  0.99861983  0.99911006 -1.99494509],0.998619828240864*x1 + 0.999110059933913*x2 - 1.99494508838504*x3 - 0.175130416405414
+qwen,qwen2.5-coder:7b,4,success,"```python
+def equation(x1, x2, x3, params):
+    return 0.998619828240864*x1 + 0.999110059933913*x2 - 1.99494508838504*x3 - 0.175130416405414
+```","def equation(x1, x2, x3, params):
+    return 0.998619828240864 * x1 + 0.999110059933913 * x2 - 1.99494508838504 * x3 - 0.175130416405414",144,144,0,True,1.7866027355194092,,5,0,success,success,2.8872562335090545e-05,11,[1. 1. 1. 1.],0.998619828240864*x1 + 0.999110059933913*x2 - 1.99494508838504*x3 - 0.175130416405414
+qwen,qwen2.5-coder:7b,1,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,1.2075011730194092,,6,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,2,success,"```python
+def equation(x1, x2, x3, params):
+    return 0.998619827954361*x1 + 0.999110059916357*x2 - 1.99494508811475*x3 - 0.175130416444033
+```","def equation(x1, x2, x3, params):
+    return 0.998619827954361 * x1 + 0.999110059916357 * x2 - 1.99494508811475 * x3 - 0.175130416444033",144,144,0,True,1.7909724712371826,,6,0,success,success,2.8872562334318915e-05,11,[1. 1. 1. 1.],0.998619827954361*x1 + 0.999110059916357*x2 - 1.99494508811475*x3 - 0.175130416444033
+qwen,qwen2.5-coder:7b,3,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 - params[3] * x3
+```","def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 - params[3] * x3",119,119,0,True,0.8599140644073486,,6,0,success,success,2.8872568741340303e-05,11,[-0.17513655  0.99860542  0.9991089   1.99493977],0.998605424836448*x1 + 0.999108898866101*x2 - 1.99493977399238*x3 - 0.17513654608877
+qwen,qwen2.5-coder:7b,4,success,"```python
+def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] + params[1] * x1 + params[2] * x2 - params[3] * x3
+```","def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] + params[1] * x1 + params[2] * x2 - params[3] * x3",197,197,0,True,1.2047533988952637,,6,0,success,success,2.8872568741340303e-05,11,[-0.17513655  0.99860542  0.9991089   1.99493977],0.998605424836448*x1 + 0.999108898866101*x2 - 1.99493977399238*x3 - 0.17513654608877
+qwen,qwen2.5-coder:7b,1,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,1.175588607788086,,7,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,2,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 - params[3] * x3
+```","def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 - params[3] * x3",119,119,0,True,0.8658699989318848,,7,0,success,success,2.8872568741340303e-05,11,[-0.17513655  0.99860542  0.9991089   1.99493977],0.998605424836448*x1 + 0.999108898866101*x2 - 1.99493977399238*x3 - 0.17513654608877
+qwen,qwen2.5-coder:7b,3,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 - params[3] * x3
+```","def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 - params[3] * x3",119,119,0,True,0.8637068271636963,,7,0,success,success,2.8872568741340303e-05,11,[-0.17513655  0.99860542  0.9991089   1.99493977],0.998605424836448*x1 + 0.999108898866101*x2 - 1.99493977399238*x3 - 0.17513654608877
+qwen,qwen2.5-coder:7b,4,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,0.8503696918487549,,7,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,1,success,"```python
+def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",197,197,0,True,1.5327014923095703,,8,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,2,success,"```python
+def equation(x1, x2, x3, params):
+    return 0.998619827954361 * x1 + 0.999110059916357 * x2 - 1.99494508811475 * x3 - 0.175130416444033
+```","def equation(x1, x2, x3, params):
+    return 0.998619827954361 * x1 + 0.999110059916357 * x2 - 1.99494508811475 * x3 - 0.175130416444033",150,150,0,True,1.8161885738372803,,8,0,success,success,2.8872562334318915e-05,11,[1. 1. 1. 1.],0.998619827954361*x1 + 0.999110059916357*x2 - 1.99494508811475*x3 - 0.175130416444033
+qwen,qwen2.5-coder:7b,3,success,"```python
+def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] + params[1] * x1 + params[2] * x2 - params[3] * x3
+```","def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] + params[1] * x1 + params[2] * x2 - params[3] * x3",197,197,0,True,1.203801155090332,,8,0,success,success,2.8872568741340303e-05,11,[-0.17513655  0.99860542  0.9991089   1.99493977],0.998605424836448*x1 + 0.999108898866101*x2 - 1.99493977399238*x3 - 0.17513654608877
+qwen,qwen2.5-coder:7b,4,success,"```python
+def equation(x1, x2, x3, params):
+    return 0.998619827954361 * x1 + 0.999110059916357 * x2 - 1.99494508811475 * x3 - 0.175130416444033
+```","def equation(x1, x2, x3, params):
+    return 0.998619827954361 * x1 + 0.999110059916357 * x2 - 1.99494508811475 * x3 - 0.175130416444033",150,150,0,True,1.809081792831421,,8,0,success,success,2.8872562334318915e-05,11,[1. 1. 1. 1.],0.998619827954361*x1 + 0.999110059916357*x2 - 1.99494508811475*x3 - 0.175130416444033
+qwen,qwen2.5-coder:7b,1,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+```","def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3",119,119,0,True,1.1968514919281006,,9,0,success,success,2.887256233508936e-05,11,[-0.17513042  0.99861983  0.99911006 -1.99494509],0.998619828240864*x1 + 0.999110059933913*x2 - 1.99494508838504*x3 - 0.175130416405414
+qwen,qwen2.5-coder:7b,2,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 - params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 - params[3]",119,119,0,True,0.8462998867034912,,9,0,success,success,2.887260328618378e-05,11,[0.99861353 0.99910741 1.99493615 0.17514269],0.998613534369636*x1 + 0.999107406092725*x2 - 1.99493615363963*x3 - 0.175142689508787
+qwen,qwen2.5-coder:7b,3,success,"```python
+def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    """"""Predict log_force from log_m1, log_m2, log_r and fitted parameters.""""""
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",197,197,0,True,1.2225313186645508,,9,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,4,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3
+```","def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 + params[3] * x3",119,119,0,True,0.8672475814819336,,9,0,success,success,2.887256233508936e-05,11,[-0.17513042  0.99861983  0.99911006 -1.99494509],0.998619828240864*x1 + 0.999110059933913*x2 - 1.99494508838504*x3 - 0.175130416405414
+qwen,qwen2.5-coder:7b,1,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 - params[3] * x3
+```","def equation(x1, x2, x3, params):
+    return params[0] + params[1] * x1 + params[2] * x2 - params[3] * x3",119,119,0,True,1.2057640552520752,,10,0,success,success,2.8872568741340303e-05,11,[-0.17513655  0.99860542  0.9991089   1.99493977],0.998605424836448*x1 + 0.999108898866101*x2 - 1.99493977399238*x3 - 0.17513654608877
+qwen,qwen2.5-coder:7b,2,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,0.8540542125701904,,10,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,3,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,0.8552777767181396,,10,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153
+qwen,qwen2.5-coder:7b,4,success,"```python
+def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]
+```","def equation(x1, x2, x3, params):
+    return params[0] * x1 + params[1] * x2 - params[2] * x3 + params[3]",119,119,0,True,0.8435525894165039,,10,0,success,success,2.8872568741277703e-05,11,[ 0.99860542  0.9991089   1.99493977 -0.17513655],0.998605424927765*x1 + 0.999108898863776*x2 - 1.99493977387367*x3 - 0.17513654605153

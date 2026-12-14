@@ -1,0 +1,21 @@
+method,equation,seed,expression,simplified,translation_ok,complexity,recovered,nmse,r2,extrapolation_nmse,fitted_k1,fitted_k2,fitted_k3,fitted_b,constant_error_pct,exponents_ok,intercept_ok,G_estimated,G_relative_error_pct,runtime_s,equations_tried,train_mse,model,program,condition
+llmsr,newton,0,0.000393314193703029*10**x1*10**x2 + 5.69265892654629e-5*10**(2*x3) + log(0.668981779133219*10**x1*10**x2/10**(2*x3))/log(10) - 0.00364235413415077*log(10**x1 + 10**x2)/log(10),,True,49,False,,,1034991.4278365916,,,,,,False,False,,,453.78,160,1.6749479448315086e-05,qwen2.5-coder:7b,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    m1 = 10 ** x1
+    m2 = 10 ** x2
+    r = 10 ** x3
+    force = G * (m1 * m2) / r ** 2
+    return np.log10(force) + params[1] * (m1 * m2) + params[2] * r ** 2 + params[3] * np.log10(m1 + m2)",llmsr_newton_datablind
+llmsr,newton,1,0.999108238157422*x1 + 0.999108238157422*x2 - 1.99502272588486*x3 - 0.175090616463129,0.999108238157422*x1 + 0.999108238157422*x2 - 1.99502272588486*x3 - 0.175090616463129,True,11,True,6.927682825102156e-06,0.9999930723171749,9.406017865264665e-06,0.9991082381574224,0.9991082381574224,-1.9950227258848594,-0.175090616463129,0.19351197771312423,True,True,6.682044807426094e-11,0.11603924645422342,330.03,160,2.892143853064848e-05,qwen2.5-coder:7b,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (params[1] * (x1 + x2) + params[2] * x3 + params[3])",llmsr_newton_datablind
+llmsr,newton,2,7.16003601671247e-5*10**(2*x3) + 2.25778030328736e-5*log(10**x1*10**x2)/log(10) + log(0.667476353055308*10**x1*10**x2/10**(2.00325860788021*x3))/log(10),,True,41,False,,,36001.57071030666,,,,,,False,False,,,359.99,160,1.5420146023365943e-05,qwen2.5-coder:7b,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    exponent = params[1]
+    mass1 = 10 ** x1
+    mass2 = 10 ** x2
+    distance = 10 ** x3
+    force = G * (mass1 * mass2) / distance ** exponent
+    return np.log10(force) + params[2] * np.log10(mass1 * mass2) - params[3] * (distance ** 2)",llmsr_newton_datablind
