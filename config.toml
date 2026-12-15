@@ -1,18 +1,23 @@
-seeds = 20
+seeds = 5
 test_fraction = 0.3333
-simplify_max_length = 40
+cv_folds = 10
+simplify_max_nodes = 40
 
 [equations.kepler]
 file = "kepler/kepler_solar_system.csv"
 inputs = { a = "semi_major_axis_AU" }
 target = "sqrt(orbital_period_squared)"
 law = "a**(3/2)"
+template = "c * a**k"
+reference = { k = 1.5 }
 
 [equations.hubble]
 file = "hubble/hubble_cosmicflows4.csv"
 inputs = { d = "distance_Mpc" }
 target = "recession_velocity_km_s"
 law = "d"
+template = "H0 * d"
+reference = { H0 = 475 }
 sample = 1000
 
 [methods.gplearn]
@@ -24,3 +29,14 @@ tournament_size = 7
 p_subtree_mutation = 0.0
 p_hoist_mutation = 0.0
 p_point_mutation = 0.0
+
+[methods.pysr]
+niterations = 10
+populations = 8
+population_size = 50
+ncycles_per_iteration = 50
+binary_operators = ["+", "-", "*", "/"]
+unary_operators = ["sqrt", "sin", "cos"]
+maxsize = 20
+model_selection = "best"
+precision = 64 
