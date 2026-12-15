@@ -17,8 +17,19 @@ inputs = { d = "distance_Mpc" }
 target = "recession_velocity_km_s"
 law = "d"
 template = "H0 * d"
-reference = { H0 = 475 }
+# Least-squares slope through the origin on the 1000-galaxy sample, not the published CF4 H0.
+reference = { H0 = 67.15 }
 sample = 1000
+
+# Hubble (1929) Fig. 1, digitised by Cranmer (2023) EmpiricalBench: github.com/MilesCranmer/pysr_paper (MIT).
+[equations.hubble_1929]
+file = "hubble/hubble_1929.csv"
+inputs = { d = "distance_Mpc" }
+target = "recession_velocity_km_s"
+law = "d"
+template = "H0 * d"
+# Least-squares slope through the origin on all 32 points.
+reference = { H0 = 475.3 }
 
 [methods.gplearn]
 population_size = 300
@@ -26,6 +37,8 @@ generations = 51
 function_set = ["add", "sub", "mul", "div", "sqrt", "sin", "cos"]
 init_depth = [2, 4]
 tournament_size = 7
+# Koza (1992): 90% crossover, 10% reproduction, no mutation.
+p_crossover = 0.9
 p_subtree_mutation = 0.0
 p_hoist_mutation = 0.0
 p_point_mutation = 0.0
