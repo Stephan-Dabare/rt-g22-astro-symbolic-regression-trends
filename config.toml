@@ -40,3 +40,11 @@ unary_operators = ["sqrt", "sin", "cos"]
 maxsize = 20
 model_selection = "best"
 precision = 64 
+
+[equations.newton]
+file = "newton/newton_log.csv"
+inputs = { x1 = "log_m1", x2 = "log_m2", x3 = "log_r" }
+target = "log_force"
+law = "x1 + x2 - 2*x3"
+template = "b + k1*x1 + k2*x2 + k3*x3"
+reference = { k1 = 1.0, k2 = 1.0, k3 = -2.0, b = -0.1757 }

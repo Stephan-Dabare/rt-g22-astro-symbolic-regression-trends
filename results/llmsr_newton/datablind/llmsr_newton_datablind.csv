@@ -1,0 +1,38 @@
+run_id,condition,method,equation,seed,provider,model,base_url,max_tokens,requests_per_minute,iterations,samples_per_prompt,examples_per_prompt,example_temperature,temperature,max_params,initial_program,description_mode,data_preview,counterfactual,test_fraction,cv_folds,simplify_max_nodes,expected_coefficients,recovery_tolerances,run_timestamp_utc,expression,simplified,translation_ok,complexity,recovered,nmse,r2,extrapolation_nmse,fitted_k1,fitted_k2,fitted_k3,fitted_b,constant_error_pct,exponents_ok,intercept_ok,G_estimated,G_relative_error_pct,runtime_s,equations_tried,train_mse,program
+20261214T182528_196065Z,llmsr_newton_datablind,llmsr,newton,0,ollama,qwen2.5-coder:7b,http://localhost:11434/v1,4096,6000,40,4,2,3.0,0.8,4,constant,newton,False,False,0.3333,10,40,"{""k1"": 1.0, ""k2"": 1.0, ""k3"": -2.0, ""b"": -0.17559427634224015}","{""k1"": 0.15, ""k2"": 0.15, ""k3"": 0.15, ""b"": 0.1}",2026-12-14T19:03:45.883348+00:00,x1 + x2 - 2*x3 - 0.172656844014814,x1 + x2 - 2*x3 - 0.172656844014814,True,7,True,8.420871697626117e-06,0.9999915791283024,1.0043570100638544e-05,1.0,1.0,-2.0,-0.1726568440148139,0.4330045511078673,True,True,6.719595893036936e-11,0.6786613283331019,344.71,160,4.077845773464671e-05,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    log10_force = G + x1 + x2 - 2 * x3
+    return log10_force"
+20261214T182528_196065Z,llmsr_newton_datablind,llmsr,newton,1,ollama,qwen2.5-coder:7b,http://localhost:11434/v1,4096,6000,40,4,2,3.0,0.8,4,constant,newton,False,False,0.3333,10,40,"{""k1"": 1.0, ""k2"": 1.0, ""k3"": -2.0, ""b"": -0.17559427634224015}","{""k1"": 0.15, ""k2"": 0.15, ""k3"": 0.15, ""b"": 0.1}",2026-12-14T19:11:18.383342+00:00,0.99942010481106*log(0.682585552177052*10**x1*10**x2/10**(2*x3))/log(10) - 0.0107559043978311*cos(0.464272875202749*10**x3),0.99942010481106*x1 + 0.99942010481106*x2 - 1.99884020962212*x3 - 0.0107559043978311*cos(0.464272875202749*10**x3) - 0.381645965530594/log(10),True,24,False,7.77601056144916e-06,0.9999922239894385,1.0095730124410132e-05,,,,,,False,False,,,452.02,160,1.7354711773316404e-05,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = np.power(10, params[0])
+    m1 = np.power(10, x1)
+    m2 = np.power(10, x2)
+    r = np.power(10, x3)
+    force = G * (m1 * m2) / r ** 2
+    log_force = np.log10(force)
+    return log_force + params[1] * log_force + params[2] * np.cos(params[3] * r)"
+20261214T182528_196065Z,llmsr_newton_datablind,llmsr,newton,2,ollama,qwen2.5-coder:7b,http://localhost:11434/v1,4096,6000,40,4,2,3.0,0.8,4,constant,newton,False,False,0.3333,10,40,"{""k1"": 1.0, ""k2"": 1.0, ""k3"": -2.0, ""b"": -0.17559427634224015}","{""k1"": 0.15, ""k2"": 0.15, ""k3"": 0.15, ""b"": 0.1}",2026-12-14T19:18:55.541743+00:00,x1 + x2 - 1.99608145376002*x3 - 0.171667351671467,x1 + x2 - 1.99608145376002*x3 - 0.171667351671467,True,7,True,8.245566168436623e-06,0.9999917544338316,1.3605235113268724e-05,1.0,1.0,-1.9960814537600158,-0.1716673516714675,0.6227792566470006,True,True,6.734923209444296e-11,0.9083081288569083,457.11,160,3.405375369843295e-05,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G_log10 = params[0]
+    mass1_log10 = x1
+    mass2_log10 = x2
+    distance_log10 = x3
+    force_log10 = G_log10 + mass1_log10 + mass2_log10 - distance_log10 * params[1]
+    return force_log10"
+20261214T182528_196065Z,llmsr_newton_datablind,llmsr,newton,3,ollama,qwen2.5-coder:7b,http://localhost:11434/v1,4096,6000,40,4,2,3.0,0.8,4,constant,newton,False,False,0.3333,10,40,"{""k1"": 1.0, ""k2"": 1.0, ""k3"": -2.0, ""b"": -0.17559427634224015}","{""k1"": 0.15, ""k2"": 0.15, ""k3"": 0.15, ""b"": 0.1}",2026-12-14T19:25:53.504997+00:00,x1 + x2 - 1.99607717584616*x3 - 0.171668883942891,x1 + x2 - 1.99607717584616*x3 - 0.171668883942891,True,7,True,8.246265447565892e-06,0.9999917537345524,1.3614252391693996e-05,1.0,1.0,-1.9960771758461646,-0.1716688839428909,0.6226147067477995,True,True,6.734899447428894e-11,0.9079521062717414,417.91,160,3.405376886603552e-05,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with additional parameters for better fit.""""""
+    G_log10 = params[0]
+    m1_log10 = x1
+    m2_log10 = x2
+    r_log10 = x3
+    # Adding a parameter to account for higher-order effects
+    alpha = params[1]
+    force_log10 = G_log10 + m1_log10 + m2_log10 - (3 + alpha) * r_log10
+    return force_log10"
+20261214T182528_196065Z,llmsr_newton_datablind,llmsr,newton,4,ollama,qwen2.5-coder:7b,http://localhost:11434/v1,4096,6000,40,4,2,3.0,0.8,4,constant,newton,False,False,0.3333,10,40,"{""k1"": 1.0, ""k2"": 1.0, ""k3"": -2.0, ""b"": -0.17559427634224015}","{""k1"": 0.15, ""k2"": 0.15, ""k3"": 0.15, ""b"": 0.1}",2026-12-14T19:32:55.796885+00:00,1.59998667063339e-7*10**(4*x3) - 0.000275700412327523*10**x3 + 0.999658682122572*log(6.6743e-11*10**x1*10**x2/10**(2*x3))/log(10) + 9.99745161344585,-0.000275700412327523*10**x3 + 1.59998667063339e-7*10000**x3 + 0.999658682122572*x1 + 0.999658682122572*x2 - 1.99931736424514*x3 - 23.4221745565911/log(10) + 9.99745161344585,True,27,False,122629942057.07869,-122629942056.07869,174889522095698.3,,,,,,False,False,,,421.66,160,9.556403609666703e-06,"def equation(x1: np.ndarray, x2: np.ndarray, x3: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = 6.6743e-11
+    force = np.log10(G * 10 ** x1 * 10 ** x2 / (10 ** x3) ** 2) * params[0] + params[1] + params[2] * 10 ** x3 + params[3] * (10 ** x3) ** 4
+    return force"
