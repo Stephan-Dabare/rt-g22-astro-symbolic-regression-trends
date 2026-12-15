@@ -1,0 +1,5 @@
+step,recovery_rate,complexity,fitted_H0,constant_error_pct,nmse,extrapolation_nmse,runtime_s
+1. Noise-free,1.0,3.0,475.3294690505428,0.04526217221690926,,,3.3
+"2. Real, all 32",0.0,27.0,,,,,3.32
+3. Extrapolation,0.0,11.0,,,0.3219672432175524,4.567222521760158,3.2
+4. Larger search,0.0,70.0,,,0.31974916667024794,36.376093187030584,13.46

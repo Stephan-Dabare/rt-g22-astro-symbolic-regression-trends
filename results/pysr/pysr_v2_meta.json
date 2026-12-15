@@ -1,0 +1,44 @@
+{
+  "method": "PySR",
+  "tag": "pysr_v2",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "loss": "relative",
+  "anonymize": true,
+  "anon_seed": 12345,
+  "data_hash": "1e063d82842f",
+  "fast_mode": true,
+  "est_equations_per_fit": 3762000,
+  "operators": [
+    "+",
+    "-",
+    "*",
+    "/",
+    "^"
+  ],
+  "noise_levels": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "extrap_splits": [
+    "inner(Mercury-Mars) -> Jupiter,Saturn",
+    "Mercury-Saturn -> Uranus,Neptune,Pluto"
+  ],
+  "run_flags": {
+    "loo": true,
+    "extrap": true,
+    "noise": true
+  },
+  "pysr_params": {
+    "populations": 15,
+    "population_size": 33,
+    "niterations": 20,
+    "maxsize": 15
+  }
+}

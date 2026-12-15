@@ -1,0 +1,5 @@
+condition,recovery_rate,exponents_ok_rate,intercept_ok_rate,median_G_err_pct,median_nmse,median_nodes
+llmsr_newton,0.6,0.6,0.6,0.6789442077697772,8.420834744086947e-06,12.0
+llmsr_newton_datablind,0.6,0.6,0.6,0.9079521062717414,8.246265447565892e-06,7.0
+llmsr_newton_generic,1.0,1.0,1.0,0.10686475731151639,6.719709416534186e-06,11.0
+llmsr_newton_counterfactual,0.0,0.8,0.0,99.99999989999996,1.0682128072730132e-13,21.0
