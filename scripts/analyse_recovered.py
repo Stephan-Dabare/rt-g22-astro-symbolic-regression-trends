@@ -4,7 +4,7 @@ scripts/analyse_recovered.py
 Post-hoc analysis of LLM-SR Newton results when the strict Poly check
 failed but the model effectively recovered Newton's law.
 
-Reads results/llmsr_newton*.csv, refits the saved program with a bounded
+Reads results/llmsr/newton/runs/, refits the saved program with a bounded
 optimizer (so log10(negative) can't blow up), fits an affine model to its
 predictions, and reports the effective coefficients.
 """
@@ -18,7 +18,7 @@ from scipy.optimize import minimize
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN_ID = "20261214T182528_196065Z"
-RESULTS = ROOT / "results" / "runs" / RUN_ID
+RESULTS = ROOT / "results" / "llmsr" / "newton" / "runs" / RUN_ID
 sys.path.insert(0, str(ROOT / "src"))
 import equations
 

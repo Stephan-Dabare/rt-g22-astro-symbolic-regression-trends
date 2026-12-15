@@ -9,7 +9,7 @@ import equations
 import evaluate
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results"
+RESULTS_ROOT = ROOT / "results"
 def load_pysr():
     from methods import pysr_gp
     return pysr_gp
@@ -55,7 +55,8 @@ def main():
 
     df = pd.DataFrame(rows)
     summary = evaluate.summarise(df)
-    RESULTS.mkdir(exist_ok=True)
+    RESULTS = RESULTS_ROOT / args.method
+    RESULTS.mkdir(parents=True, exist_ok=True)
     df.to_csv(RESULTS / f"{args.method}_{args.equation}.csv", index=False)
     summary.to_frame().T.assign(method=args.method, equation=args.equation).to_csv(
         RESULTS / f"{args.method}_{args.equation}_summary.csv", index=False
