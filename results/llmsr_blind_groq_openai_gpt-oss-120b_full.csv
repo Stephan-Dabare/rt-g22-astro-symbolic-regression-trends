@@ -1,0 +1,2 @@
+model,seed,loss,fit_nmse,runtime_s,samples,valid,tokens,first_hit,program,equation,recovered,complexity,exponent_T,const_err_pct,units_ok
+groq/openai/gpt-oss-120b,0,4.3400312081609515e-05,0.00013784112217234148,25.651013200000307,10,10,8909,1,a = params[0] ; b = params[1] ; c = params[2] ; d = params[3] ; return a * np.exp(b * np.log(x) + c * np.sqrt(x)) + d,0.778322208441984*a**2.99381118140927*exp(0.00147394767094185*sqrt(a)) - 0.00239865016876828,False,13,,,True
