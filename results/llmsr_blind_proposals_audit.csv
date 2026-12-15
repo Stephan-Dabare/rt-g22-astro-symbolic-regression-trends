@@ -1,11 +1,31 @@
 model,tag,seed,sample,valid,hit,loss,program
-qwen2.5-coder:7b,full data,0,1,True,False,0.6118354877726042,return params[0] * np.sqrt(x) + params[1]
-qwen2.5-coder:7b,full data,0,2,True,True,4.424746316145892e-05,"return params[0] * np.power(x, params[1]) + params[2]"
-qwen2.5-coder:7b,full data,0,3,True,False,0.837119448134483,return params[0] * np.exp(params[1] * x)
-qwen2.5-coder:7b,full data,0,4,True,False,0.7719466423210694,return params[0] * np.log(1 + params[1] * x)
-qwen2.5-coder:7b,full data,0,5,True,False,0.8367844439151431,return params[0] * np.exp(params[1] * x) + params[2]
-qwen2.5-coder:7b,full data,0,6,True,False,0.6167881752274087,return params[0] * np.log(1 + x) + params[1]
-qwen2.5-coder:7b,full data,0,7,True,False,0.8367844439151431,return params[0] * np.exp(params[1] * x) + params[2]
-qwen2.5-coder:7b,full data,0,8,True,False,0.836784446885182,return params[0] * np.sinh(params[1] * x) + params[2]
-qwen2.5-coder:7b,full data,0,9,True,False,0.8113879700416351,return params[0] * np.sqrt(1 + params[1] * x)
-qwen2.5-coder:7b,full data,0,10,True,False,0.8367844439151431,return params[0] * np.exp(params[1] * x) + params[2]
+groq/openai/gpt-oss-120b,full data,0,1,True,True,4.424746316145892e-05,"return params[0] * np.power(x, params[1]) + params[2]"
+groq/openai/gpt-oss-120b,full data,0,2,True,True,4.44250780739455e-05,"return params[0] * np.power(x, params[1])"
+groq/openai/gpt-oss-120b,full data,0,3,True,True,4.44250780739455e-05,"return params[0] * np.power(x, params[1])"
+groq/openai/gpt-oss-120b,full data,0,4,True,True,4.4239719445338036e-05,"return params[0] * np.power(x, params[1]) + params[2] * np.log(x) + params[3]"
+groq/openai/gpt-oss-120b,full data,0,5,True,False,4.3400312081609515e-05,"a = params[0]
+b = params[1]
+c = params[2]
+d = params[3]
+return a * np.exp(b * np.log(x) + c * np.sqrt(x)) + d"
+groq/openai/gpt-oss-120b,full data,0,6,True,True,4.4246684485586364e-05,"a = params[0]
+b = params[1]
+c = params[2]
+d = params[3]
+e = params[4]
+return a * np.power(x, b) / (1 + np.exp(c * np.power(x, d))) + e"
+groq/openai/gpt-oss-120b,full data,0,7,True,True,4.424746316145892e-05,"return params[0] * np.power(x, params[1]) + params[2]"
+groq/openai/gpt-oss-120b,full data,0,8,True,True,4.424749510639978e-05,"a = params[0]
+b = params[1]
+c = params[2]
+d = params[3]
+e = params[4]
+return a * np.exp(b * x) + c * np.power(x, d) + e"
+groq/openai/gpt-oss-120b,full data,0,9,True,False,0.36501611516226995,"a = params[0]
+b = params[1]
+c = params[2]
+d = params[3]
+e = params[4]
+return a * np.power(x + b, c) * np.exp(d * x) + e"
+groq/openai/gpt-oss-120b,full data,0,10,True,True,4.4414452209484673e-05,"lx = np.log(x)
+return np.exp(params[0] + params[1] * lx + params[2] * np.square(lx))"

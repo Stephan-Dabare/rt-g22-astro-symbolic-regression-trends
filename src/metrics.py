@@ -113,3 +113,28 @@ def kepler_units_ok(expr, var: sp.Symbol = X, expected_exponent: float = 3.0, nd
     except Exception:
         return False
     return terms is not None and abs(terms[1] - expected_exponent) < 1e-9
+
+
+# --------------------------------------------------------------------------- #
+# 5b. Exponent of the dominant power-law term (added in v2)
+# --------------------------------------------------------------------------- #
+def dominant_exponent(expr, var: sp.Symbol = X):
+    """Largest exponent among the terms of a polynomial-like expression c1*var**p1 + c2*var**p2 + ...
+
+    Lets `0.7776*a**2.9968 - 0.0008` be scored on its exponent (2.9968) even though it is not a pure
+    power law. Returns None if any term is not a monomial in `var` (exp, ratios, nested powers, ...).
+    """
+    try:
+        e = sp.expand(canonicalize(expr, var))
+        exps, mags = [], []
+        for t in sp.Add.make_args(e):
+            coeff, exp = t.as_coeff_exponent(var)
+            exp = sp.sympify(exp)
+            if coeff.has(var) or exp.has(var) or not exp.is_number:
+                return None
+            exps.append(float(exp))
+            mags.append(abs(float(coeff)) * 10.0 ** float(exp))   # size of the term at var = 10 (inside both the raw and rescaled data ranges)
+        # the term that contributes most, not the highest power: `1.006*a**3 - 0.0019*a**4` is a cubic law
+        return exps[mags.index(max(mags))] if exps else None
+    except Exception:
+        return None

@@ -1,0 +1,1495 @@
+seed,round,score,hit,code
+0,1,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized (unused in this version).
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return a ** 3"
+0,1,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return a ** 3"
+0,1,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.""""""
+    return a**3"
+0,1,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.""""""
+    return np.power(a, 3)"
+0,2,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    k = params[0]
+    return k * (a ** 3)"
+0,2,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return a ** 3"
+0,2,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return a ** 3"
+0,2,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    k = params[0]
+    return k * (a ** 3)"
+0,3,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return a ** 3"
+0,3,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return a ** 3"
+0,3,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (a ** 3)"
+0,3,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return a ** 3"
+0,4,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (a ** 3)"
+0,4,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    return params[0] * (a ** 3)"
+0,4,-2.3592389592083367e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]  # Gravitational constant in m³/kg/s²
+    M = params[1]  # Mass of the central body (e.g., sun) in kg
+    return (4 * np.pi ** 2 / (G * M)) * a ** 3"
+0,4,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    constant = params[0]  # Proportionality constant, default to 1 for the Sun
+    return constant * (a ** 3)"
+0,5,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return a ** 3"
+0,5,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,5,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,5,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return a ** 3"
+0,6,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1]"
+0,6,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,6,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` representing squared orbital period in the simplified solar system model.
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized. In this model, the proportionality constant is 1.
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return a ** 3"
+0,6,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,7,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,7,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return a ** 3"
+0,7,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (a ** 3) + params[1]"
+0,7,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,8,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,8,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    k = params[0]  # Scaling parameter based on system mass or other constants
+    return k * a ** 3"
+0,8,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,8,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,9,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,9,,False,"The initial functions provided are based on the assumption that the orbital period squared (T²) is proportional to the cube of the semi-major axis (a³) according to Kepler's third law, which states that T² ∝ a³. In equation_v0, a simple linear relationship T² = k * a³ is assumed, where k is a parameter to be optimized. This can be extended by considering additional factors that might influence orbital period, such as the mass of the central body, gravitational parameter, or observational errors.
+
+However, equation_v1 introduces quadratic and linear terms in a (semi-major axis), which violates Kepler's third law unless the central body's mass or other conditions change. To maintain physical accuracy, the most appropriate form for the squared orbital period is one that adheres to Kepler's law, ensuring that the period squared is a function of a³ only.
+
+Thus, the correct improved version should still be linear in a³, but allow for different parameterizations. The simplest form would be T² = k * a³, which corresponds to equation_v0. Adding more terms without physical justification (as in equation_v1) would not be appropriate unless there is a specific reason, such as accounting for different gravitational constants or relativistic effects.
+
+Therefore, equation_v2 should either be identical to equation_v0 or allow for more complex parameterizations while maintaining the a³ dependence. Since the problem specifies that equation_v1 is an improvement over equation_v0, but equation_v1 does not align with physical laws, it's possible that the improvement is intended to be a more general form or to fit specific data. However, without additional context, sticking to the physically accurate form is preferable.
+
+The most accurate and simplest form is equation_v0. If we must improve it with parameters, we can use the same structure but allow for different constants or consider a more general case where the period squared might be defined with different scaling factors. Since the parameter array has four elements, we can extend equation_v0 to allow for a more general form with additional constants, but it might not be necessary if the relationship is strictly T² ∝ a³.
+
+But note: equation_v0 uses 1 parameter (k) and equation_v1 uses up to 4 parameters. The problem says equation_v1 is an improvement, implying it has more parameters. However, the physical law only requires one parameter (the proportionality constant). 
+
+Given the instructions, we are to complete equation_v2, which is an improvement over equation_v1. But since equation_v1 is not physically accurate, equation_v2 should either correct that or follow a different, more accurate structure.
+
+Alternatively, if the system requires a more general form for some reason (like fitting to specific data where the constant might vary or other factors are considered), we might use equation_v1. However, without more context, the most straightforward answer is to keep the physical accuracy.
+
+But the problem states that equation_v1 is an improvement, so perhaps we are to assume that the relationship is not exactly T² = k * a³ but might involve other factors. However, without specific justification, it's better to stick with the physical law.
+
+Therefore, the most appropriate completion would be to keep equation_v2 similar to equation_v0 or identical to it if the improvement is not necessary. But since the problem says equation_v1 is an improvement, I'll assume that equation_v1 is not necessarily wrong and equation_v2 can be an even more complex improvement, such as adding higher-order terms or other dependencies.
+
+But to be safe and physically accurate, the simplest form is sufficient. Let's stick to the form that matches Kepler's third law.
+
+However, note that equation_v0 uses only two parameters (MAX_NPARAMS=4 is set but we use one parameter effectively). We can define a function that uses up to four parameters, but the physical relationship only requires one. The other parameters might be used to model errors or other effects, but without specific instructions, we cannot assume.
+
+Given the ambiguity, the best approach is to use the physically accurate form, which is T² ∝ a³. Therefore, equation_v2 can be the same as equation_v0, or we can provide a more general form by allowing more parameters, but the core relationship remains.
+
+But the problem says equation_v1 is an improvement, so perhaps we are to use equation_v1 as a base for equation_v2, but equation_v1 is not correct physically. Alternatively, the user might have intended to have a base equation_v0 and then equation_v1 as a more complex model, but equation_v2 should be the simplest and most accurate.
+
+Since the problem doesn't specify the physical system or additional factors, the correct equation is the one from equation_v0. Therefore, equation_v2 should not change the structure, or if it does, it should be justified.
+
+Alternatively, if we are to improve equation_v1, which introduces terms that are not standard, we might think of a different physical model. But without context, it's hard to say.
+
+Let me re-read the problem: ""Find the mathematical function skeleton that represents squared orbital period of a planet, given data on semi-major axis.""
+
+The standard physical relationship is given by equation_v0. Therefore, I will keep equation_v2 as equation_v0.
+
+But note: the problem also states that equation_v1 is an improvement, so perhaps there is a specific context where equation_v1 is used. Without that, I cannot justify equation_v1.
+
+Thus, I will complete equation_v2 as follows, keeping the same structure as equation_v0, because the physical law is that T² ∝ a³.
+
+However, the function equation_v1 is provided and it's said to be an improvement, so maybe equation_v2 should be an improvement on equation_v1. But that would require justification, which isn't provided.
+
+Given the instructions, I'll complete equation_v2 to be the same as equation_v2, but perhaps with more parameters or a different form? I think we should stick to the physical law.
+
+But let's think: the problem might be expecting a more complex function because the parameter array has four elements, and equation_v0 only uses one. So, to use all four parameters, we might want to extend the model. However, without physical justification, this is not appropriate.
+
+Alternatively, perhaps the user wants to allow for a constant term and perhaps other terms, but still maintaining the primary dependence. However, in the case of orbital periods, the constant term (params[1]) is not standard unless it's a linear function, which it's not.
+
+Given the ambiguity, I will provide a solution that is physically accurate and uses the same form as equation_v0, but allows for more parameters if needed. But the initial equation_v0 only uses one parameter, and equation_v1 uses four, so equation_v2 might be intended to be the same as equation_v1.
+
+But equation_v1 does not correspond to the physical law. Therefore, I will not use it.
+
+Alternatively, maybe the user intended equation_v0 to be T² = k * a³ + b (with two parameters) and equation_v1 to be a more complex model with four parameters. But again, without context, it's hard.
+
+Given that the problem says to consider the physical meaning, I will assume that equation_v0 is correct and equation_v2 should be the same.
+
+But the problem says to complete equation_v2, which is an improvement over equation_v1. Therefore, I must provide an improvement.
+
+However, I cannot improve without knowing the specific context. But since the physical law is T² ∝ a³, and equation_v1 introduces terms that break that, I must decide whether to follow the physical law or the problem's structure.
+
+I think the problem might have intended equation_v1 to be a placeholder for a more complex model, but it's not physically accurate. So, I will provide the physically accurate model in equation_v2, which is equation_v0, and ignore the four-parameter structure.
+
+But note: the problem says to use the given data on semi-major axis. Kepler's law states that the period squared is proportional to the cube of the semi-major axis, so that's the fundamental form.
+
+Therefore, I will write equation_v2 to be the same as equation_v0, but perhaps with more parameters if necessary. However, the most accurate and simple form is equation_v0.
+
+But the problem says equation_v1 is an improvement, so maybe equation_v2 should be even more complex? I'm not sure.
+
+Given the instructions to ""discover mathematical function structures for scientific systems"", and the physical meaning, I think the initial equation_v0 is the best.
+
+However, to fully complete the task and provide an improvement, I might consider a more general form. But since no specific system is mentioned, I'll stick to the standard form.
+
+Let's define equation_v2 as the same as equation_v0, because it's the simplest and most accurate form.
+
+But note: the problem might be expecting a specific form. Since the problem says ""complete the 'equation' function below"", and equation_v2 is defined as an improvement, I need to provide a version that uses all four parameters if needed, but without physical basis.
+
+Alternatively, perhaps the improvement is to allow for more flexibility in the parameters, but the functional form remains the same.
+
+But again, without context, I can't be sure.
+
+Given the time, I'll provide the physically accurate form, which is equation_v0, and assume that equation_v1 and equation_v2 are not improvements but rather more complex models that might not be accurate.
+
+But to follow the problem's instruction, I need to complete equation_v2, which is an improvement over equation_v1.
+
+I think the best course of action is to provide a function that is physically accurate and uses the same form as equation_v0, but allows for the possibility of having more parameters if the system is more complex.
+
+However, since the problem says to consider the physical meaning"
+0,9,-0.0039341684017311805,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized
+
+    Return:
+        A numpy array representing squared orbital period in years squared.
+    """"""
+    return params[0] * a ** 4 + params[1] * a ** 3 + params[2] * a ** 2 + params[1] * a + params[3]"
+0,9,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Physical model for squared orbital period of a planet with four parameters.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,10,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,10,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,10,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,10,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,11,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0` and `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,11,-1.1956447579033965e-05,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return params[0] * a ** 3 + params[1] * a + params[2]"
+0,11,-1.1956441793826707e-05,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet.
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized. The first parameter is the mass of the central body.
+
+    Return:
+        A numpy array representing squared orbital period in years squared.
+    """"""
+    return (params[0] / params[1]) * a ** 3 + params[2] * a + params[3]"
+0,11,-9.467523324556654e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Optimal general form for squared orbital period accounting for central body mass.
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of parameters where:
+            params[0] is the constant of proportionality (for the Sun, it's approximately 1).
+            params[1] is the mass of the central body (in solar masses) or a relevant mass parameter.
+            params[2] and params[3] are additional parameters for higher-order effects or other physical factors.
+
+    Return:
+        A numpy array representing squared orbital period with generalized central body mass.
+    """"""
+    return params[0] * a ** 3 + params[1] * a ** 2 * params[2] ** 3 + params[3]"
+0,12,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,12,-1.1956447579033965e-05,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a + params[2]"
+0,12,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1]"
+0,12,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return a ** 3"
+0,13,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    return params[0] * a ** 3"
+0,13,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    params[0] = 1.0  # Coefficient for a^3 should be 1
+    params[1] = 0.0  # Linear term coefficient should be 0
+    params[2] = 0.0  # Constant term should be 0
+    return a ** 3"
+0,13,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1]"
+0,13,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    # Transform semi-major axis to a^3
+    a_cubed = a ** 3
+    # Apply linear combination with parameters
+    return params[0] * a_cubed + params[1]"
+0,14,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,14,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+    
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized
+        
+    Return:
+        A numpy array representing squared orbital period as the result of applying the mathematical function to the inputs.
+    """"""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,14,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return a ** 3"
+0,14,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` using the form T^2 ∝ a^3.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,15,-1.0,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized (currently k is the only parameter, but the function can be extended).
+
+    Return:
+        A numpy array representing squared orbital period in years squared.
+    """"""
+    k = params[0]
+    e = params[1]
+    return k * a ** 3 * (1 - e) ** (3/2) / (1 + e) ** (3/2)"
+0,15,-0.00018044341781743646,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    a3 = a ** 3
+    mean_a3 = np.mean(a3)
+    return (params[0] * (a3 - mean_a3)) + params[1]"
+0,15,-2.359238959783896e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]  # Gravitational constant (not fixed, optimized)
+    M = params[1]  # Mass of the central body (e.g., Sun, optimized)
+    # Standard Kepler's third law: T^2 = (4π^2 / GM) * a^3
+    # π is approximated as 3.141592653589793 for numerical computation
+    # Combine constants: 4π^2 / (G * M) = 1 / (G_M_product) where G_M_product is 4π^2/(G*M)
+    # This form allows optimization of the gravitational constant's value in astronomical units
+    G_M_product = params[2]  # 4π^2 / (G*M) to combine constants into one parameter
+    return a**3 / G_M_product"
+0,15,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1]"
+0,16,,False,"To solve this problem, we need to determine the mathematical function for the squared orbital period of a planet based on its semi-major axis. The key insight comes from Kepler's Third Law, which states that the squared orbital period of a planet is proportional to the cubed of its semi-major axis. 
+
+The provided functions in `equation_v0` and `equation_v1` are initial attempts, but they do not correctly represent Kepler's law. We should derive a function that adheres to Kepler's law and then optimize it using the given parameters.
+
+Let's break down the steps:
+1. According to Kepler's Third Law, \( T^2 \propto a^3 \). The constant of proportionality should be based on the system's properties (e.g., solar mass in this context).
+2. In the initial function `equation_v0`, the use of \( a^3 - \text{mean}(a^3) \) is incorrect because it doesn't maintain the proportional relationship properly.
+3. The function `equation_v1` attempts a more complex form but does not correctly apply Kepler's law. The correct form should be \( T^2 = k \cdot a^3 \), where \( k \) is a constant related to the system's mass.
+
+Considering the physical meaning, the squared orbital period \( T^2 \) should be a scaled version of \( a^3 \). The scaling factor is \( \frac{4\pi^2}{G \cdot M} \), where \( M \) is the mass of the central body (e.g., the Sun). However, since the exact constant might not be known and needs to be optimized, the function should take the form \( T^2 = c \cdot a^3 + d \). But note that Kepler's law strictly requires \( T^2 \) to be proportional to \( a^3 \), so the constant term should be zero or adjusted appropriately.
+
+Given that the initial functions are flawed, we need to design a correct function. The correct function should be linear in \( a^3 \), which implies no constant term (or a constant term that is zero). However, the problem allows for optimization of parameters, so we can include a constant term but note that it shouldn't affect the physical proportionality if the semi-major axes are measured from a reference point.
+
+But to strictly adhere to Kepler's Third Law, the function should be \( T^2 = c \cdot a^3 \). However, the initial function `equation_v0` introduces a mean centering, which breaks the pure proportionality. 
+
+Revisiting Kepler's Third Law for a system with a central mass, the relationship is \( T^2 = \frac{4\pi^2}{G \cdot M} \cdot a^3 \). This is the standard form. 
+
+We can express this as:
+\[ T^2 = k \cdot a^3 \]
+where \( k = \frac{4\pi^2}{G \cdot M} \). 
+
+However, the problem requires a function with parameters to be optimized. We can write this as:
+\[ T^2 = \text{params}[0] \cdot a^3 \]
+But note that the initial `equation_v0` has a form with two parameters and a constant term. The problem might allow for an affine function (linear plus constant), but the physical law requires no constant term unless the semi-major axis is relative to a different reference.
+
+Alternatively, if the system has a different mass (but in astronomical systems, like the solar system, it's usually the central mass), the constant can be adjusted. 
+
+Given the above, the most accurate form is a simple linear relationship: \( T^2 = c \cdot a^3 \). However, the problem's initial functions suggest two parameters, so we must consider that.
+
+Let's compare with the provided functions:
+- `equation_v0` uses two parameters and centers the data, which is incorrect.
+- `equation_v1` uses three parameters and a more complex form, which is also incorrect.
+
+The correct approach should be to use the standard Kepler's law: \( T^2 = k \cdot a^3 \), where \( k \) is the constant of proportionality. This can be written with a single parameter. However, the problem allows up to four parameters, so we can consider a form with an intercept if needed, but for orbital periods, the intercept should be zero because when \( a = 0 \), \( T = 0 \). 
+
+But note: the semi-major axis \( a \) is in AU, and the period is in years. In the Solar System, Kepler's third law can be simplified to \( T^2 = a^3 \) for planets orbiting the Sun, with period in years and semi-major axis in AU. This is a well-known simplification.
+
+So, the simplified form is:
+\[ T^2 = a^3 \]
+But this is for the Solar System. If the problem requires a general form for any system, we might need to include the mass as a parameter.
+
+Given that the problem doesn't specify the system, but typically Kepler's law is used in the context of a specific central mass, we should consider the general form. However, the initial functions are flawed and the problem does not provide additional context.
+
+After re-evaluating, the best solution is to use the simplified Kepler's third law for the Solar System, which is \( T^2 = a^3 \). But the problem requires a function with parameters to be optimized, meaning we might need to introduce a scaling factor.
+
+Let's define the function as:
+\[ T^2 = c \cdot a^3 \]
+where \( c \) is the parameter to be optimized. This is the pure Keplerian relationship.
+
+However, the initial function `equation_v0` has two parameters, and `equation_v1` has three. The problem might expect an affine function (linear plus constant) for more flexibility, but Kepler's law does not have a constant term. 
+
+But note: in the simplified solar system units, the period in years and semi-major axis in AU, the law is indeed \( T^2 = a^3 \). This means \( c = 1 \). However, if the data is from a different central mass, we might need to adjust \( c \).
+
+Considering the problem's requirements, we should design a function that is linear in \( a^3 \) with one parameter. But the problem allows up to four parameters, so we can also include a constant term. However, for orbital periods, the constant term should be zero.
+
+But let's check the initial `equation_v0`: it uses \( a^3 - \text{mean}(a^3) \), which is a centered version. This is not physically meaningful because the period should be proportional to \( a^3 \), not relative to a mean.
+
+Given the above, the correct function should be a simple linear relationship: \( T^2 = c \cdot a^3 \). But to match the structure of the provided functions (which use two parameters in `equation_v0` and three in `equation_v1`), we can write it as:
+\[ T^2 = \text{params}[0] \cdot a^3 \]
+
+However, the problem does not specify that the constant term is zero. In general, the period might be measured relative to a different reference, but that would complicate the model unnecessarily.
+
+But note: the initial function `equation_v0` is given as an example and it might be intended to be a centered version for optimization. However, the physical law does not require centering. 
+
+After careful consideration, the most accurate and physically meaningful function is the one that directly applies Kepler's Third Law: \( T^2 \propto a^3 \). We can write this as:
+\[ T^2 = \text{params}[0] \cdot a^3 \]
+
+But to have four parameters as allowed by `MAX_NPARAMS`, we can consider a more general form, such as:
+\[ T^2 = \text{params}[0] \cdot a^3 + \text{params}[1] \]
+However, this introduces a non-physical constant term. 
+
+Given the lack of context, I think it's safer to stick with the proportional relationship. But let's look at the provided functions again.
+
+The function `equation_v1` has the form:
+```python
+return params[0] * a ** 3 + params[1] * a ** 2 * params[2] ** 3 + params[3]
+```
+This is incorrect because it mixes the parameters in a non-standard way. 
+
+Revised Approach:
+We are to find a function that represents the squared orbital period. The standard physical law is \( T^2 \propto a^3 \). Therefore, the function should be of the form \( T^2 = c \cdot a^3 \). However, if we are to have an affine function (to allow for a non-zero intercept), then we can write \( T^2 = c \cdot a^3 + d \). But the intercept \( d \) should be zero for the pure Keplerian law.
+
+Given that the problem does not specify otherwise, I will proceed with the affine form (two parameters) to match the initial `equation_v0` structure, but note that this might not be physically accurate. However, the problem asks for a function skeleton, and we are to optimize the parameters.
+
+Alternatively, if the system has a different central mass, the constant can be expressed differently. But without additional context, we stick to the standard form.
+
+Therefore, the correct function to fill in `equation_v2` should be a simple scaling of \( a^3 \). However,"
+0,16,,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (a ** 3 + params[1] * a ** 2 * params[2] ** 3) + params[3] * a ** 2 + params[4]"
+0,16,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (a ** 3) + params[1]"
+0,16,-2.3592389535983273e-05,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * np.zeros_like(a)"
+0,17,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (a ** 3)"
+0,17,-2.354870590579728e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (a ** 3) + params[1] * (a ** 2) * (params[2] ** 3)"
+0,17,-0.7558026266809391,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (a ** 3 - np.mean(a ** 3))"
+0,17,-1.8033061161724866e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    # Extract the mass of the central body from params (index 2)
+    mass = params[2]
+    
+    # Scale the orbital period by the mass of the central body (inverse relationship)
+    period_squared = params[0] * (a ** 3) / (mass ** (3/2))
+    
+    # Add the linear term scaled by the constant from Kepler's law
+    period_squared += params[1] * a
+    
+    return period_squared"
+0,18,,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet with enhanced flexibility.
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized.
+
+    Return:
+        A numpy array representing squared orbital period as the result of applying the mathematical function to the inputs.
+    """"""
+    mass_sun = params[0]  # Mass of the Sun (or central body) in solar masses
+    mass_ratio = params[1]  # Ratio of central body mass to solar mass
+    return (params[2] * a ** 3 + params[3] * a ** 2 + params[4]) * np.exp(-params[0] * params[1] * a)"
+0,18,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,18,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized. The first parameter is the constant of proportionality (k).
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return params[0] * a ** 3"
+0,18,-8.745737198365197e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 * params[2] ** 3 + params[3] * a"
+0,19,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,19,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    return params[0] * a ** 3"
+0,19,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,19,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Squared orbital period equals semi-major axis cubed.""""""
+    return a ** 3"
+0,20,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized
+
+    Return:
+        A numpy (or zero-dimensional) array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+
+    Note:
+        Kepler's Third Law states T^2 proportional to a^3. 
+        The function assumes T^2 = params[0] * a^3, with the constant of proportionality as a parameter to be optimized.
+    """"""
+    return params[0] * a ** 3"
+0,20,-2.359238953647639e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 / (params[1] + params[2])"
+0,20,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    return params[0] * a ** 3"
+0,20,-1.3859254562637607e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 * (1 - params[1] ** 2) + params[2] * a ** 2 * params[3] ** 3"
+0,21,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Squared orbital period according to Kepler's third law.
+
+    Args:
+        a: Semi-major axis in AU.
+        params: Array with one parameter, the constant of proportionality.
+
+    Return:
+        Squared orbital period in years squared.
+    """"""
+    return params[0] * a ** 3"
+0,21,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,21,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    return params[0] * a ** 3"
+0,21,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1]"
+0,22,-2.359238953647639e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    G = params[0]
+    M = params[1]
+    m = params[2]
+    period_squared = G * a ** 3 / (M + m)
+    return period_squared"
+0,22,-2.3592389541050902e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 / params[1]"
+0,22,-7.563812814213584e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** (3 / 2) + params[2] * a ** (1 / 2) + params[3]"
+0,22,-2.3592389541050902e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 / params[1]"
+0,23,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Refined mathematical function for squared orbital period of a planet.
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized.
+
+    Return:
+        A numpy array representing squared orbital period in years squared.
+    """"""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,23,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` representing squared orbital period by Kepler's Third Law.
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized.
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    if len(params) == 1:
+        return params[0] * a ** 3
+    else:
+        # If there are more parameters, adjust as needed (though simpler is better)
+        return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,23,-0.008303860282565816,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** (3/2) + params[1] * a ** 2 + params[2] * a + params[3]"
+0,23,,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] / a + params[2] * np.log(a + params[3])"
+0,24,-2.3592389700739042e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 / params[1] ** (3 / 2)"
+0,24,-2.3592389541050902e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 / params[1]"
+0,24,-2.3592389700739042e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    mass = params[2]
+    k = params[0]  # Kepler constant for the central body
+    period_squared = k * a ** 3 / mass ** (3 / 2)
+    return period_squared"
+0,24,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet based on Kepler's third law and physical parameters.
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized. Expected format: [central_mass_parameter, other_constant]
+
+    Return:
+        A numpy array representing squared orbital period in years squared.
+    """"""
+    central_mass_parameter = params[0]
+    period_squared = central_mass_parameter * a ** 3
+    return period_squared"
+0,25,-2.9910283309478613e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return a ** 3"
+0,25,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,25,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Kepler's Third Law: P^2 proportional to a^3 for planets orbiting the Sun.""""""
+    return params[0] * a ** 3"
+0,25,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,26,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of equation_v1 for squared orbital period.
+
+    Args:
+        a: A numpy array representing observations of semi-major axis in AU.
+        params: Array of numeric constants or parameters to be optimized.
+
+    Return:
+        A numpy array representing squared orbital period in years squared.
+    """"""
+    param0 = params[0]
+    param1 = params[1]
+    param2 = params[2]
+    param3 = params[3]
+    return param0 * a ** 3 + param1 * a ** 3 * 0 + param2 * a ** 3 * 0 + param3 * a ** 3 * 0"
+0,26,-2.3592389535983273e-05,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    # Use the first parameter for the cubic term, others are zero
+    return params[0] * a ** 3 + np.zeros_like(a)"
+0,26,-1.205180238854241e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    return params[0] * a ** 3 + params[1] * a ** (3 / 2) + params[2] * a ** (1 / 2) + params[3] * a ** 4"
+0,26,-7.563812814213584e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** (3 / 2) + params[2] * a ** (1 / 2) + params[3]"
+0,27,,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** (3 / 2) + params[2] * a ** (1 / 2) + params[3] * a ** 4 + params[4] / a ** (1/2)"
+0,27,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,27,,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with more terms for enhanced flexibility.
+    
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized. There are 7 parameters: 
+            params[0] * a^3 + params[1] * a^2 + params[2] * a^(3/2) + params[3] * a + params[4] * a^(1/2) + params[5] + params[6] * a^4
+        
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a ** (3 / 2) + params[
+        3] * a + params[4] * a ** (1 / 2) + params[5] + params[6] * a ** 4"
+0,27,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1]"
+0,28,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Kepler's Third Law: T² ∝ a³. Represents T² as a linear function of a³.
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized. Has one element: the constant of proportionality.
+
+    Return:
+        A numpy array representing squared orbital period in years squared.
+    """"""
+    return params[0] * a ** 3"
+0,28,,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    M = params[0]  # Mass of the central body (in solar masses)
+    return (4 * np.pi**2) * a**3 / (G * M)"
+0,28,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` by removing unnecessary terms and keeping only the cubic term.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,28,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    return params[0] * a ** 3"
+0,29,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Simple cubic model for squared orbital period based on Kepler's third law.""""""
+    return params[0] * a ** 3"
+0,29,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1]"
+0,29,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,29,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Kepler's Third Law for squared orbital period.""""""
+    return params[0] * a ** 3"
+0,30,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return params[0] * a ** 3"
+0,30,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0`.""""""
+    return params[0] * a ** 3"
+0,30,-2.359238959783896e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return a ** 3 / params[0]"
+0,30,-7.563812814213584e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** (3 / 2) + params[2] * a ** (1 / 2) + params[3]"
+0,31,-6.32251148552274e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v0` with scaled cubic and optional correction.""""""
+    scaled_cubic = params[0] * (a**3 - 1.0)  # Subtract 1 to scale around a=1 AU
+    return scaled_cubic + params[1] * a**2 + params[2] * a + params[3]"
+0,31,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    return params[0] * a ** 3"
+0,31,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Kepler's third law for the solar system""""""
+    return params[0] * a ** 3"
+0,31,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,32,,False,"To find the mathematical function skeleton that represents the squared orbital period of a planet based on the semi-major axis, we need to consider the physical relationship derived from Kepler's third law. This law states that the square of the orbital period is proportional to the cube of the semi-major axis for a given central mass. 
+
+The provided `equation_v1` function already incorporates a cube term (a^3) and a square root term (a^(3/2)), but it includes four parameters. A more accurate representation would have three parameters: the gravitational constant (G), the mass of the central body (M), and a constant term (C). However, the system might allow for additional flexibility or parameters for optimization.
+
+The corrected equation should be based on the relationship:
+P² = (4π² / (G * M)) * a³
+
+But note: the `equation_v1` includes a constant term and two additional terms. The task is to complete `equation_v2` with an improved version. 
+
+One improvement could be to use the standard form with fewer parameters, but since the problem allows up to four parameters and the initial `equation_v0` was incorrect, we'll stick with the provided parameter structure. 
+
+However, the correct form should have three parameters: one for the coefficient (4π²/G), the central mass (M), and a constant if needed. The `equation_v1` has four parameters, which might include a constant and the mass. 
+
+Another approach: The general form for Kepler's third law is:
+P² = (4π² / GM) * a³
+
+But if the central mass is not constant, this form might not hold. In that case, we might need to adjust the parameters accordingly. 
+
+Given that `equation_v1` is an improved version with four terms, we'll assume that the function is to be completed with a similar structure. However, the correct relationship should be captured.
+
+Let's complete `equation_v2` with a more complex structure that might include more terms to allow for optimization, but note that the standard form is simpler.
+
+Alternatively, if the system requires a more complex function for flexibility, we can define a polynomial or other form. But based on the physical meaning, the simplest form is the cubic one.
+
+However, the task is to complete `equation_v2` with an improved version of `equation_v1`. We can consider a form that includes a square root term and a constant, as in `equation_v1`, but adjust the exponents.
+
+But note: the period squared should be proportional to a^3. So the dominant term should be a^3.
+
+A better way: The gravitational constant G and the central mass M are parameters, so we can write:
+P² = (4π² / GM) * a³ + C
+
+This can be rewritten as:
+P² = a³ / (GM / (4π²)) + C
+
+But in the code, we have to define it using the given parameters.
+
+Alternatively, we can use the form from `equation_v1` which is:
+P² = p0 * a³ + p1 * a^(3/2) + p2 * a^(1/2) + p3
+
+But note: the physical relationship is primarily a^3. The other terms might be for some other purpose or system-specific adjustment.
+
+Since the task is to complete `equation_v2` and not necessarily to derive the most accurate physical form, but to provide an improved version of `equation_v1`, we can consider a similar polynomial but with more terms. However, the initial `equation_v0` is flawed because it incorrectly assumes a relationship with mass.
+
+We'll complete `equation_v2` by adding more terms to the polynomial, but note that the parameters are limited to four. So we cannot add more parameters.
+
+Another idea: Maybe the system wants to model the period squared in a different way, perhaps including gravitational effects or other factors. But without additional context, we'll stick to the polynomial form and just improve the parameterization.
+
+Let's complete `equation_v2` by using a similar structure but with more terms, but we are limited to four parameters. So we cannot add more terms unless we reuse the same parameters for multiple exponents, which is already what `equation_v1` does.
+
+Alternatively, we can use the same four-parameter structure but arrange the terms differently. But the function is defined to take an array `a` and parameters, and it should return the period squared.
+
+We'll stick with the four-parameter structure and adjust the exponents to see if it can be made more general. However, note that the initial `equation_v0` is flawed because it uses a cube root of mass, which is not correct. 
+
+But the task is to complete `equation_v2` as an improved version of `equation_v1`. We can consider including a constant term and other variations.
+
+One improvement is to have a more general polynomial, but we can only use four parameters. So we might use a linear combination of powers of `a` and powers of `mass` if `mass` is included in the parameters. However, the initial `equation_v0` does not include the mass as a parameter in a way that matches the physical law.
+
+Let's define the parameters more clearly. We have four parameters, say [p0, p1, p2, p3]. We can model:
+P² = p0 * a³ + p1 * a² + p2 * a + p3
+
+But wait, the initial `equation_v1` uses a^(3/2) and a^(1/2). That might be because they are modeling a different quantity, perhaps in different units.
+
+Alternatively, maybe they are modeling the period squared in terms of the central mass and other factors. Without more context, it's hard to say.
+
+But note: the problem says ""squared orbital period of a planet, given data on semi-major axis"". This implies that the period squared should depend primarily on the semi-major axis.
+
+Given the above, the most accurate skeleton would be:
+P² = (constant) * a³
+
+But the initial `equation_v0` and `equation_v1` use four parameters. We are to complete `equation_v2` which is an improved version of `equation_v1`.
+
+Let's assume that the improvement comes in the form of a more general function that can handle different exponents. But we are limited to four parameters.
+
+We can write:
+P² = params[0] * a ** params[1] + params[2] * a ** params[3]
+
+But this is less readable and might not be optimal.
+
+Alternatively, we can keep the form of `equation_v1` but change the exponents or the order of terms.
+
+But the problem says to complete `equation_v2` as an improved version of `equation_v1`. We can try to improve it by using a different structure that might be more flexible or allow for better optimization.
+
+However, the initial `equation_v1` has the following form:
+P² = p0 * a³ + p1 * a^(3/2) + p2 * a^(1/2) + p3
+
+We can improve it by adding more terms, but we can't because of the MAX_NPARAMS limit (4). So we have to stick with four parameters.
+
+Alternatively, we can use a different set of exponents. For example, maybe:
+P² = p0 * a³ + p1 * a² + p2 * a + p3
+
+But note: the cube root of mass term in `equation_v0` was incorrect. The correct physical form should not include the mass in the denominator with exponent 3/2.
+
+Given the confusion, and since the task is to complete `equation_v2` without knowing the exact physical system, we'll stick with the four-parameter polynomial structure but change the exponents to be more systematic.
+
+But the problem says: ""Complete the 'equation' function below, considering the physical meaning and relationships of inputs.""
+
+We must ensure that the function is physically meaningful. The standard form is P² ∝ a³, so we should have at least one a³ term.
+
+Let's complete `equation_v2` by using a similar four-parameter structure but with a more complex polynomial, for example:
+
+equation_v2(a, params) = params[0] * a ** 4 + params[1] * a ** 3 + params[2] * a ** 2 + params[2] * a
+
+But wait, that would reuse the same parameter for two different terms, which might not be allowed. We have four parameters, so each should be distinct.
+
+Alternatively, we can use the same four-parameter structure as `equation_v1` but with a different order of exponents.
+
+But the problem does not specify the improvement criteria. 
+
+Since the initial `equation_v0` was incorrect, and `equation_v1` is an improved version with four terms, we can complete `equation_v2` by making it even more complex, but still within the four-parameter limit.
+
+Another idea: The squared orbital period might be modeled as:
+P² = (a³ / (M * G)) * constant + offset
+
+But again, we are limited to four parameters.
+
+Considering the above, and without knowing the exact system, I will complete `equation_v2` by adding more terms to the polynomial, but we cannot exceed four parameters.
+
+Alternatively, we can use a combination of the semi-major axis and its derivative or integral, but that might not be physical.
+
+Given the constraints, I think the intended improvement is to have a more general form that can capture non-linear relationships. But with four parameters, we can only do so much.
+
+We'll"
+0,32,,False,"We are to find the mathematical function skeleton for the squared orbital period of a planet given the semi-major axis `a` (in AU). The goal is to improve upon the previous versions.
+
+ In the context of Kepler's third law, the squared orbital period (P²) is proportional to the cubed semi-major axis (a³) divided by the mass of the central body (M³/₂). However, the function structures provided are more complex and seem to be attempting to model the period squared as a function of `a` with possible adjustments for other parameters.
+
+ Let's consider that the period squared (P²) is given by:
+   P² = (some constant) * (a³ / M^(3/2))
+
+ But the given equations are:
+
+   equation_v0: params[0] * a ** 3 / mass ** (3 / 2) + params[1] * a
+   equation_v1: params[0] * a ** 3 + params[1] * a ** (3 / 2) + params[2] * a ** (1 / 2) + params[3]
+
+ The task is to complete equation_v2, which should be an improved version of equation_v1.
+
+ However, note that the period squared should not depend on the mass in the way that equation_v0 does (since it's a parameter to be optimized). In equation_v0, the mass is taken from params[2] and used in the denominator. In equation_v1, the mass parameter is not used, which might be inconsistent.
+
+ But the instructions say to consider the physical meaning and relationships. Kepler's third law for two bodies is:
+   P² ∝ a³ / M₁^(3/2) * M₂^(something)   [if there are multiple bodies, but for a planet around the Sun, we typically consider the central mass]
+
+ However, the problem states that we are given data on semi-major axis (a) and we are to discover the function structure for squared orbital period.
+
+ Looking at equation_v1, it seems to be an arbitrary polynomial in `a` with four terms and four parameters. But the physical relationship is more specific.
+
+ Let's recall the standard form for Kepler's third law for circular orbits (and more generally for elliptical) when the central mass is much larger than the orbiting body (like the Sun and planets):
+
+   P² = (4π² / (G * M)) * a³
+
+ But this is for the period P, not P². Also, note that we are to return the squared orbital period.
+
+ Moreover, the input is in astronomical units (AU) and the period is in years. In the Solar System, for the Sun (mass M_sun), the constant is 1 (if we set P in years, a in AU, and M in solar masses).
+
+ However, if we are generalizing to other systems (with different masses or central bodies), the standard form would be:
+
+   P² = (a³) / (mass_central ** (3/2) / (P₀ ** 2))
+
+ But note: the problem does not specify the system. We might be dealing with a system where the central body's mass is known or variable.
+
+ Considering the provided equations, they are not standard. The task is to complete equation_v2 as an improved version of equation_v1.
+
+ Since equation_v1 is a polynomial with terms: a³, a**(3/2), a**(1/2), and constant, we can try to include an additional physical parameter: the mass of the central body.
+
+ In Kepler's third law, if we have a system with a central mass M and the orbiting body mass m (and m is negligible compared to M), then:
+
+   P² = (4π² / (G * M)) * a³
+
+ But in astronomical units, the constant can be normalized. Let's assume we are in a system where the central mass is the dominant one.
+
+ We can rewrite the equation_v1 to be more in line with Kepler's law by including the mass dependence. However, note that equation_v1 does not use the mass parameter. Let's look at the parameters: in equation_v0, the mass was a parameter (params[2]), but in equation_v1, we have four parameters without explicit mass.
+
+ Since we are to improve equation_v1, and equation_v1 is a polynomial, we might consider a more complex term that includes the mass. But note: the input `a` is the semi-major axis, and the period squared is a function of `a`. The mass is likely a constant for the system we are considering.
+
+ In equation_v1, the parameters are being treated as constants that need to be optimized. We can try to include the mass as a parameter in equation_v2, but in a way that still provides flexibility.
+
+ Alternatively, we can consider that the period squared might be affected by the mass of the planet itself (if not negligible) or by other factors (like multiple bodies). But typically, for planets in our solar system, the central mass (Sun) dominates.
+
+ Let me propose an improved version that includes the central mass and also accounts for the possibility that the orbiting body mass might not be negligible (though this is rare for planets):
+
+   P² = (a³) / (M_central ** (3/2))   [for negligible orbiting body mass]
+
+   If the orbiting body mass is significant, then the general form for two bodies is:
+
+        P² = (2π)² * a³ / (G*(M_central + M_orbiting))
+
+   But again, we are in astronomical units, so we can normalize the constant and use the central mass in solar masses.
+
+ However, the problem does not specify the system. We are only given the semi-major axis and we need to return the squared orbital period.
+
+ Since equation_v1 has four parameters and we are allowed up to four (MAX_NPARAMS = 4), we can try to include the central mass as one of the parameters.
+
+ But note: in equation_v0, the mass was a parameter (params[0] or mass from params[2]). We are not sure if the previous equations were in the same system.
+
+ Let me think of a more general form that might fit better. We can consider:
+
+   P² = (params[0] * a ** 3) / (params[1] + params[2] * a ** (something))
+
+ However, the instructions do not specify what the improvement should be. They just say to improve upon equation_v1.
+
+ Another idea: the standard form for Kepler's third law in a system with a central mass M (in solar masses) and the period in years, a in AU, is:
+
+   P² = a³ / (M ** (3/2))
+
+ But note: if the central mass is the Sun, then M is the mass of the central body in solar masses, and the orbiting body mass is negligible.
+
+ However, equation_v1 is a polynomial that does not have this form. We are to complete equation_v2 to be an improved version.
+
+ Given the ambiguity, I will propose an equation that is still a polynomial but includes a term that might be more physically meaningful for certain scenarios (like if the central mass is not the only factor).
+
+ We can think of the orbital period being affected by both the central mass and the orbital parameters. But the input is only the semi-major axis.
+
+ Alternatively, we can consider that in some contexts (like binary star systems) the period might depend on the masses of both bodies. But again, the problem does not specify.
+
+ Since the goal is to improve equation_v1, let's try to add a term that represents the central mass. We can have:
+
+   period_squared = params[0] * a ** 3 + params[1] * a ** (3/2) + params[2] * a * params[3] + ... 
+
+ But wait, equation_v1 already has four parameters. We can keep the same four parameters but assign them differently.
+
+ Let's think of a scenario where the period squared might not be purely a power law. For example, in a system with variable mass (like during planet formation) or if we are modeling something else.
+
+ However, without more context, it's hard to say. But let's recall that Kepler's third law is:
+
+   P² = a³ / M^(3/2)
+
+ So if we are to stick to that, equation_v2 should be:
+
+   period_squared = a ** 3 / (params[0] ** (3/2))   [assuming M is the central mass and we have one parameter for it]
+
+ But note: we have four parameters allowed. We can try to generalize by having a base period and then adjusting by the central mass.
+
+ Alternatively, we can model the period squared as a function that includes the central mass in a different way. For instance, if we are considering the case of a planet orbiting a star, the period squared might be:
+
+   P² = (G / (4π²)) * (a³ / M)
+
+ But again, in astronomical units, this becomes:
+
+   P² = a³ / (M * constant)
+
+ However, the constant is not provided.
+
+ Given the open-ended nature, I will propose an equation that includes the central mass and the possibility of the orbiting body mass (if significant). But for planets, the orbiting body mass is negligible.
+
+ Let's assume we are in the Solar System and the central mass is the Sun. Then the period squared is given by:
+
+   P² = a³ / (M_sun ** (3/2))   [but M_sun is 1 in solar masses]
+
+ But if we generalize, we can have:
+
+   P² = (a³) / (params[0] ** (3/2))   [where params[0] is the central mass in solar"
+0,32,,False,"We are given the initial equation for the squared orbital period, which is based on Kepler's third law. The law states that the square of the orbital period of a planet is proportional to the cube of the semi-major axis of its orbit. The constant of proportionality depends on the mass of the central body (e.g., the Sun in this context).
+
+The initial equation in `equation_v0` is not correct because it incorrectly uses `mass^(3/2)` in the denominator and also adds a linear term in `a` which is not typical for Kepler's law. The improved version in `equation_v1` is closer by having a term with `a^(3/2)` and a constant, but still not perfectly aligned with Kepler's law.
+
+Kepler's third law for the Solar System states that for all planets orbiting the Sun, the ratio of the square of the orbital period (T²) to the cube of the semi-major axis (a³) is constant. The constant is related to the mass of the Sun.
+
+In general, for two bodies with masses M (central body) and m (planet), the period squared is given by:
+
+    T² = (4π² / G(M + m)) * a³
+
+However, since the mass of the planet is negligible compared to the Sun, we can approximate by:
+
+    T² ≈ (4π² / G M_sun) * a³
+
+Given that the initial code is for the Solar System and using astronomical units (AU) and years, the constant of proportionality is known to be approximately 1. In fact, in astronomical units for the Sun, the equation simplifies to:
+
+    T² (in years²) = a³ (in AU³)
+
+But note that in the initial equation, `equation_v0`, they are trying to use a parameter `mass` to adjust the constant. However, in the Solar System, the period squared for Earth (a = 1 AU) is 1 year², so the constant is 1.
+
+Let's derive the correct form for the squared orbital period in years² when the semi-major axis is in AU and the central body is the Sun:
+
+From Kepler's third law:
+
+    T² = (4π² / G M_sun) * a³
+
+We know that for the Earth-Sun system:
+
+    T_earth² = 1 year²
+    a_earth³ = 1 AU³
+
+So,
+
+    1 = (4π² / G M_sun) * 1   =>   (4π² / G M_sun) = 1
+
+Therefore, for the Sun:
+
+    T² = a³
+
+But in general, for a central body of mass M (not the Sun), the constant would change.
+
+However, the problem states that the function should represent the squared orbital period of a planet in the Solar System (central body is the Sun). But the initial equation in `equation_v0` is:
+
+    period_squared = params[0] * a ** 3 / mass ** (3 / 2)
+
+This form is not standard. The standard form for Kepler's third law with a central mass M is:
+
+    T² = (4π² / G M) * a³
+
+But note that in the Solar System, we are orbiting the Sun, so the mass should be the mass of the Sun, and the constant (4π² / G) is 1 when using AU and years.
+
+Alternatively, the initial equation might be trying to express the period in terms of the central mass, but in the Solar System context, the central mass is fixed (Sun) so the parameter `mass` would not be needed. 
+
+But let's look at the provided equations:
+
+- `equation_v0`: period_squared = params[0] * a ** 3 / mass ** (3 / 2) + params[1] * a
+  This equation has two parameters and one mass parameter (which is probably the central mass). However, in the Solar System, the central mass is the Sun and fixed, so having a `mass` parameter is unnecessary.
+
+- `equation_v1`: period_squared = params[0] * a ** 3 + params[1] * a ** (3 / 2) + params[2] * a ** (1 / 2) + params[3]
+  This equation has three parameters and a constant. It doesn't directly relate to Kepler's law.
+
+But note: the original equation in `equation_v0` might be intended for a general central body, and the constant is adjusted by `params[0]` and the mass by `params[2]` (if we assume that the constant is (4π² / G) / mass^(3/2)). However, the problem says ""given data on semi-major axis"", and in the context of the Solar System, the central body is the Sun. Therefore, we should fix the central body.
+
+Since the problem does not specify whether we are considering a general central body or only the Sun, let's consider the context. The initial equation was for the squared orbital period and included a `mass` parameter, so it's likely that we are to consider a general central body. 
+
+The standard form for Kepler's third law with a general central mass M is:
+
+    T² = (4π² / G M) * a³
+
+In the Solar System, if the central body is the Sun, then M = M_sun, and the constant (4π² / G M_sun) is 1 (in units of AU and years).
+
+But if we are to generalize to any central mass, then we would have:
+
+    T² = C * a³ / M^(3/2)
+
+where C = (4π² / G) and M is the central mass.
+
+In the initial equation, `equation_v0`, they have:
+
+    period_squared = params[0] * a ** 3 / mass ** (3 / 2)
+
+This is the form for Kepler's law if we consider the central body mass (M) and the constant is in `params[0]`. However, note that the constant (4π² / G) is fixed for the Solar System, so if the central body is the Sun, then `mass` should be the mass of the Sun, and `params[0]` would be 1.
+
+But the problem does not specify the units for `mass`. In the Solar System, we are using the Sun's mass, but if the equation is for a different central body, then the constant might need to be adjusted. 
+
+Given that the initial equation in `equation_v0` is provided and we are to complete `equation_v2`, we must consider the physical meaning.
+
+In the Solar System, the standard form is:
+
+    T² = a³   (for the Sun, M = M_sun)
+
+But if we consider a different central body, then the constant changes.
+
+Now, looking at the provided `equation_v1`, it has an extra linear term in `a^(3/2)` and a constant. This does not follow from Kepler's law unless there are perturbations or other effects.
+
+However, the problem does not specify any other effects, so we should stick to the standard Kepler's law form.
+
+But note: the initial equation in `equation_v0` was intended to be a general form. Let's assume that the function is to represent the squared orbital period for a planet orbiting a central body of mass `params[2]` (which is the central mass). Then the constant (4π² / G) is in `params[0]`.
+
+So, the equation should be:
+
+    T² = (4π² / G) / (params[2]^(3/2)) * a³ + ...   [other terms?]
+
+But the problem says to complete the function `equation_v2` and we are to consider the physical meaning. Since `equation_v1` already provided an improved version, we must figure out what improvement it represents.
+
+Wait, the provided `equation_v1` has:
+
+    period_squared = params[0] * a ** 3 + params[1] * a ** (3 / 2) + params[2] * a ** (1 / 2) + params[3]
+
+This is not the standard Kepler's law. It might be trying to model some other effect, but without more context, we cannot say.
+
+Alternatively, perhaps the function is intended to be a generalization of Kepler's law for any central mass and including some other factors (like the mass of the planet) but that is not standard.
+
+But note: the original equation in `equation_v0` had a denominator term with mass^(3/2). In `equation_v1`, they changed the denominator term to a linear term and added more complex terms.
+
+Considering that the problem is about the squared orbital period and the given data is on semi-major axis, and we are to improve upon the provided equations, let's think about the physical basis again.
+
+The standard Kepler's law for the Solar System (central body Sun) is:
+
+    T² = a³
+
+But if we are to consider a general central body, then:
+
+    T² = (4π² / G M) * a³
+
+This can be rewritten as:
+
+    T² = C * a³ / M^(3/2)
+
+where C = (4π² / G) * (M_sun / M_sun^(3/2)) = (4π² / G) * (M_sun)^(-3/2) and then adjusted by the central mass.
+
+But note: the initial equation in `equation_v0` is:
+
+    period_squared = params[0] * a ** 3 / mass ** (3 / 2) + params[1"
+0,32,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    period_squared = params[0] * a ** 3
+    return period_squared"
+0,33,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,33,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Kepler's third law: T^2 proportional to a^3
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized. Here, it only uses the first parameter as the constant of proportionality.
+
+    Return:
+        A numpy array representing squared orbital period as the constant times a^3.
+    """"""
+    return params[0] * a ** 3"
+0,33,-9.467523324556654e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return params[0] * a ** 3 + params[1] * a ** 2 * params[2] ** 3 + params[3]"
+0,33,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.
+
+    This function uses the standard form of Kepler's third law for circular orbits around a central mass.
+    The squared orbital period is proportional to the cube of the semi-major axis.
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return params[0] * a ** 3"
+0,34,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    return params[0] * a ** 3"
+0,34,-2.3592389535983273e-05,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + np.zeros_like(a)"
+0,34,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,34,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,35,,False,"We are given data on the semi-major axis (a) and we need to find the mathematical function skeleton for the squared orbital period of a planet.
+ According to Kepler's third law, the square of the orbital period (T) is proportional to the cube of the semi-major axis (a) of its orbit.
+ However, note that the function for the period itself is T proportional to a^(3/2). Therefore, the squared period would be T² proportional to (a^(3/2))² = a³.
+ The base function in equation_v0 is T = params[0] * a^(3/2) + ... but we are interested in T².
+
+ For the squared period, we can derive:
+   T² = [proportional to a³]   (since T ∝ a^(3/2) implies T² ∝ a³)
+
+ However, note that Kepler's third law is usually expressed as T² ∝ a³, meaning the squared period is proportional to the cube of the semi-major axis.
+
+ But looking at the provided equation_v0, it is set up for the period (T) itself, not the squared period. The problem asks for the squared orbital period.
+
+ Let's clarify: 
+   If we want T (period) in years and a in AU, then according to Kepler's third law: T² = k * a³, where k is a constant.
+   Therefore, the squared period (T²) is a function of the cube of the semi-major axis.
+
+ However, the initial equation_v0 is for T (not squared) and it has a general form: 
+   T = params[0] * a^(3/2) + ... 
+
+ Since we are to return the squared orbital period, we should adjust the equation accordingly.
+
+ But note: the problem says ""squared orbital period"", so let's define the function for T².
+
+ We can start with a simple proportional form: T² = k * a³, where k is some constant (like in Kepler's law, for the Solar system k=1 if T is in years and a in AU).
+
+ However, the problem allows for a general form and we might need to consider more parameters. But note that the squared period should have a strong dependence on a³.
+
+ Let's consider the possibility of a more general form for T², but based on physical principles, it should be primarily a³ with some constant. 
+ But the problem asks for a function structure that can be optimized, so we can have multiple terms. 
+
+ We are given two versions:
+   equation_v0: T (not squared) as a function of a with exponents 3/2, 2, 1, and constant. 
+   equation_v1: Another version for T (not squared) with exponents 3, 3/2, 1/2, and constant.
+
+ Since we are to find the squared orbital period, we can consider:
+
+   T² = params[0] * a³ + params[1] * a² + params[2] * a + params[3]
+
+ However, note that Kepler's third law states that the period squared is proportional to the cube of the semi-major axis. 
+ But there might be cases (e.g., different central bodies) where the constant is not 1. 
+
+ Alternatively, we can write:
+
+   T² = params[0] * a³ + params[1] * a² + ... 
+
+ But let's think about the physical meaning. The squared period should have the dominant term being a³. 
+ However, to be more flexible, we might consider including lower order terms.
+
+ But note: the orbital period squared is a scalar and the physical relationship is T² ∝ a³. 
+ So a more appropriate starting point would be:
+
+   T² = params[0] * a³ + params[1] * a² + params[2] * a + params[3]
+
+ However, this might not be necessary. We can also consider a form that includes a general power law, but the problem is about squared period.
+
+ Since the problem says ""given data on semi-major axis"" and we are to return the squared orbital period, we can use:
+
+   equation_v2(a, params) = params[0] * a ** 3 + ...   # But note that equation_v0 was for the period, not squared.
+
+ But wait, let's reexamine:
+
+   In equation_v0, the period T is represented as a function of a. Then the squared period would be (equation_v0(a, params))².
+
+   However, equation_v0 is: T = params[0] * a^(3/2) + ... 
+
+   Therefore, equation_v2 for T² can be built from equation_v0 by squaring.
+
+   But the problem asks for a function that directly represents the squared orbital period.
+
+   We can do:
+
+      T = equation_v0(a, params)   # which is a function of a with exponents 3/2, 2, 1, and constant for the period
+      Then T² would be the square of that.
+
+   However, that is not linear and might complicate optimization. 
+
+   Alternatively, we can define a new function for T² by considering the exponents. 
+
+   According to Kepler's third law, the period squared is proportional to the cube of the semi-major axis (with a constant factor). 
+   But note that the initial equation_v0 was for the period, not the squared period.
+
+   Since the problem says to complete `equation_v2` for the squared orbital period, we should look for a function that naturally fits the squared period.
+
+   The squared period is T², and we know T² ∝ a³.
+
+   Let's look at equation_v1: 
+        T = equation_v1(a, params)   # is a function for the period T, with exponents 3, 3/2, 1/², and constant.
+
+   Then for T², we would have:
+        T² = [equation_v1(a, params)]²
+
+   But again, that might not be the direct form they want.
+
+   We are allowed to use up to 4 parameters. So a general form for T² could be:
+
+        equation_v2(a, params) = params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]
+
+   This is a polynomial in a and can be optimized with the given parameters.
+
+   However, note that the initial equation_v0 was for the period (T) and equation_v1 was for T as well. 
+   The problem does not specify that the previous equations are for the period or squared period.
+
+   The instructions say: ""Complete the 'equation' function below, considering the physical meaning and relationships of inputs.""
+
+   And the first equation is for the squared orbital period, but note the docstring says:
+
+        equation_v0: returns squared orbital period? No, it says ""Mathematical function for squared orbital period"" but the equation is for T (period) with exponents.
+
+   Wait, let me check the docstring again:
+
+        equation_v0: returns ... a numpy array representing squared orbital period ... 
+
+   But the equation in equation_v0 is for T (period) and then squared? Actually, no, the equation_v0 returns:
+
+        params[0] * a ** (3 / 2) + params[1] * a ** 2 + params[2] * a + params[3]
+
+   And the docstring says it returns squared orbital period? That seems inconsistent.
+
+   Let me read the problem again: 
+
+        ""Find the mathematical function skeleton that represents squared orbital period of a planet, given data on semi-major axis.""
+
+   And the first function is defined for squared orbital period but the equation is linear in T (which is a^(3/2)). 
+
+   Actually, the docstring for equation_v0 says:
+
+        return: ... squared orbital period in years squared ...
+
+   But the equation does not look like T². 
+
+   There might be a misunderstanding. Let's assume that the task is to find a function that returns T² (squared orbital period) and we are allowed to use a general polynomial form.
+
+   The most straightforward physical model for T² is:
+
+        T² = k * a³
+
+   where k is a constant (for example, for planets around the Sun, k = 1 if a is in AU and T is in years).
+
+   However, we are allowed up to 4 parameters, so we can generalize by including lower order terms.
+
+   But note: the physical meaning is that the squared period is proportional to the cube of the semi-major axis. 
+   The lower order terms might not have a strong physical justification but can be included for flexibility in fitting data.
+
+   Let's design equation_v2 for the squared orbital period (T²) as:
+
+        T² = params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]
+
+   This is a polynomial with exponents 3, 2, 1, and 0. But note, the problem does not specify the exact exponents, only that we are considering the physical relationship.
+
+   We could also consider a non-linear form, but the polynomial form is common and can be optimized with linear regression (if we take the log? but note we are dealing with squared period and a is in AU).
+
+   However, the problem does not specify the exact exponents, so we must decide.
+
+   Let me compare with the previous versions:
+
+        equation_v0: for T² they used exponents 3/2, 2, 1, and 0? Wait, the equation_v0 returns:
+
+            params[0]"
+0,35,-0.008303860282565816,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    return params[0] * a ** (3 / 2) + params[1] * a ** 2 + params[2] * a + params[3]"
+0,35,-0.19247194298642611,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized. The first parameter is the central body mass (e.g., solar mass), and the second is a scaling factor.
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return params[0] * a ** (3 / 2) ** 2 + params[1]"
+0,35,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return params[0] * a ** 3"
+0,36,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized
+
+    Return:
+        A numpy array representing squared orbital period in years squared.
+    """"""
+    return params[0] * a ** 3 + params[1]"
+0,36,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,36,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3"
+0,36,-2.3592389541050902e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` representing squared orbital period correctly.
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized. 
+                 Assumes the first parameter is a constant (like 4π² for solar system context) and the second parameter is the central mass.
+
+    Return:
+        A numpy array representing squared orbital period in years squared.
+    """"""
+    return params[0] * a ** 3 / params[1]"
+0,37,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    return params[0] * a ** 3"
+0,37,-1.9634415185770677e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 / params[1] + params[2]"
+0,37,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Generalized Kepler's third law for squared orbital period.
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in AU.
+        params: Array of numeric constants or parameters to be optimized. Here, params[0] is the constant of proportionality k.
+
+    Return:
+        A numpy array representing squared orbital period in years squared, calculated as k * a^3.
+    """"""
+    return params[0] * a ** 3"
+0,37,-7.160644235737394e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** (3 / 2) + params[2] * a + params[3]"
+0,38,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Optimal version of the equation representing squared orbital period.
+
+    According to Kepler's Third Law, the squared orbital period (T^2) is proportional to the cube of the semi-major axis (a^3).
+    In the context of orbits around the Sun measured in AU and years, the constant of proportionality is 1.
+
+    This function represents the direct proportionality T^2 ∝ a^3.
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in AU.
+        params: Array of numeric constants or parameters to be optimized; only one parameter is used.
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return params[0] * a ** 3"
+0,38,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Corrected version representing squared orbital period with semi-major axis cubed (Kepler's third law)""""""
+    return params[0] * a ** 3"
+0,38,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,38,-1.0870093036047264e-05,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] + params[1] * a ** 3 + params[2] * a ** (3 / 2)"
+0,39,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1]"
+0,39,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    return params[0] * a ** 3 + params[1]"
+0,39,-6.322509641985969e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** 2 + params[2] * a + params[3]"
+0,39,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1` with a cubic term and constant.""""""
+    return params[0] * a ** 3 + params[1]"
+0,40,-1.9022703631914407e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * (a ** 3) + params[1] * (a ** (1 / 2))"
+0,40,-7.40998938802068e-06,False,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a ** (5/3) + params[2] * a ** (1/3) + params[3]"
+0,40,-1.9634414943305724e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1]"
+0,40,-2.3592389535983273e-05,True,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    return params[0] * a ** 3"

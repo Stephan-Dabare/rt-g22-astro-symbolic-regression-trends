@@ -1,0 +1,20 @@
+,PySR v2 / Kepler
+1. Recovery rate (full data),5/5
+1b. c*a^3 on the Pareto front (seeds),5/5
+2. LOO NMSE (mean ± std),6.622e-04 ± 2.4e-04
+2. LOO R² (mean),0.999338
+8. Acc0.1 on LOO (seeds passing),5/5
+"3. Extrap NMSE: Mercury-Saturn -> Uranus,Neptune,Pluto",5.618e-03 ± 2.9e-03
+"8. Acc0.1 extrap: Mercury-Saturn -> Uranus,Neptune,Pluto",5/5
+"3. Extrap NMSE: inner(Mercury-Mars) -> Jupiter,Saturn",3.617e-04 ± 1.0e-04
+"8. Acc0.1 extrap: inner(Mercury-Mars) -> Jupiter,Saturn",5/5
+4. Complexity (mean nodes; target c*a^3 = 5),5.0
+"5. Exponent error vs 1.5 (mean %, where defined)",0.1097  (defined for 5/5 seeds)
+6. Full-fit NMSE std across seeds,2.00e-05
+6. Distinct equations across seeds,5
+7. Run time per fit (median s),2.7
+7. Equations tried per fit (est.),"3,762,000"
+9. Recovery at 1% noise,5/5
+9. Recovery at 5% noise,5/5
+9. Recovery at 10% noise,5/5
+10. Units check (seeds passing),5/5

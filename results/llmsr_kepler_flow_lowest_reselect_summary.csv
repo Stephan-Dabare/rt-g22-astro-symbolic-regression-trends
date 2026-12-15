@@ -1,0 +1,2 @@
+recovery_rate,nmse,r2,extrapolation_nmse,complexity,constant_error_pct,nmse_std,distinct_equations,runtime_s,equations_tried,acc01_cv_pass,acc01_extrap_pass,units_pass,tokens_per_run,cubic_proposals,first_cubic_sample,method,equation
+0.25,0.00036661588025135,0.9996333841197484,0.0030214569133317003,12.25,0.0,0.00031770161424162733,4.0,1879.8600000000001,160.0,0.75,1.0,1.0,143127.75,121.0,1.0,llmsr,kepler
