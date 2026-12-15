@@ -53,7 +53,7 @@ with open(ROOT / "config.toml", "rb") as file:
 load_dotenv(ROOT / ".env")
 
 DATA_DIR = ROOT / "data" / "newton"
-RESULTS_DIR = ROOT / "results" / "model_comparison"
+RESULTS_DIR = ROOT / "results" / "llmsr" / "model_comparison"
 
 RAW_DIR = RESULTS_DIR / "raw"
 SUMMARY_DIR = RESULTS_DIR / "summary"

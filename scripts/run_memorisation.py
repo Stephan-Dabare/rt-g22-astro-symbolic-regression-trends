@@ -23,11 +23,11 @@ from nbclient import NotebookClient
 ROOT = Path(__file__).resolve().parents[1]
 
 NOTEBOOK = (
-    ROOT / "src" / "methods" / "LLM-SR"
+    ROOT / "src" / "methods" / "LLM-SR" / "Newton"
     / "llmsr_newton_law_ollama.ipynb"
 )
 
-RESULTS_DIR = ROOT / "results"
+RESULTS_DIR = ROOT / "results" / "llmsr" / "newton"
 RUNS_DIR = RESULTS_DIR / "runs"
 
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
