@@ -1,0 +1,2 @@
+recovery_rate,nmse,r2,extrapolation_nmse,complexity,constant_error_pct,nmse_std,distinct_equations,runtime_s,equations_tried,method,equation
+0.0,0.34004625855909376,0.6599537414409062,11.380052986425001,178.0,,0.10356079043395217,5.0,6.06,15300.0,gplearn,hubble_1929
