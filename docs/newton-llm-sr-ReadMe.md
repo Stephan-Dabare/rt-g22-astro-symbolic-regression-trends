@@ -1037,7 +1037,7 @@ COUNTERFACTUAL = False
 Output:
 
 ```text
-results/llmsr_newton.csv
+results/llmsr/newton.csv
 ```
 
 ### Condition 2: DataBlind
@@ -1051,7 +1051,7 @@ COUNTERFACTUAL = False
 Output:
 
 ```text
-results/llmsr_newton_datablind.csv
+results/llmsr/newton_datablind.csv
 ```
 
 ### Condition 3: Generic
@@ -1065,7 +1065,7 @@ COUNTERFACTUAL = False
 Output:
 
 ```text
-results/llmsr_newton_generic.csv
+results/llmsr/newton_generic.csv
 ```
 
 ### Condition 4: Counterfactual
@@ -1091,7 +1091,7 @@ $$
 Output:
 
 ```text
-results/llmsr_newton_counterfactual.csv
+results/llmsr/newton_counterfactual.csv
 ```
 
 ### Running Order and Expected Interpretation
@@ -1104,7 +1104,7 @@ results/llmsr_newton_counterfactual.csv
 The notebook's final cell reads all four CSV files and writes:
 
 ```text
-results/llmsr_newton_memorisation_summary.csv
+results/llmsr/newton_memorisation_summary.csv
 ```
 
 ---
@@ -1116,7 +1116,7 @@ results/llmsr_newton_memorisation_summary.csv
 File:
 
 ```text
-results/llmsr_newton.csv
+results/llmsr/newton.csv
 ```
 
 Contains per-seed results, including:
@@ -1140,7 +1140,7 @@ Contains per-seed results, including:
 File:
 
 ```text
-results/llmsr_newton_samples.csv
+results/llmsr/newton_samples.csv
 ```
 
 Contains every LLM reply, including extraction status and candidate scores.
@@ -1150,7 +1150,7 @@ Contains every LLM reply, including extraction status and candidate scores.
 File:
 
 ```text
-results/llmsr_newton_summary.csv
+results/llmsr/newton_summary.csv
 ```
 
 Contains aggregated metrics across seeds.
@@ -1160,7 +1160,7 @@ Contains aggregated metrics across seeds.
 File:
 
 ```text
-results/llmsr_newton_memorisation_summary.csv
+results/llmsr/newton_memorisation_summary.csv
 ```
 
 Contains one row per condition, including:
@@ -1177,13 +1177,13 @@ Contains one row per condition, including:
 Directory:
 
 ```text
-results/model_comparison/
+results/llmsr/model_comparison/
 ```
 
 Expected files:
 
 ```text
-results/model_comparison/
+results/llmsr/model_comparison/
 ├── raw/
 │   ├── qwen_seed0.csv
 │   ├── llama_seed0.csv
@@ -1354,7 +1354,7 @@ Model: qwen2.5-coder:7b
 **Fix:** Inspect:
 
 ```text
-results/llmsr_newton_samples.csv
+results/llmsr/newton_samples.csv
 ```
 
 Check the `code` column to see what the LLM proposed. Repeatedly generating `params[0]` may indicate that the model is not following the prompt effectively.
@@ -1495,7 +1495,7 @@ A central objective is to distinguish **data-driven inference** from **memorisat
 | Verify notebook model | Configuration cell prints `Model: qwen2.5-coder:7b` |
 | Run diagnostics | Change `DATA_PREVIEW`, `DESCRIPTION_MODE` or `COUNTERFACTUAL` individually |
 | Build memorisation summary | Run the final notebook cell after all four CSV files exist |
-| Inspect results | `Get-ChildItem results/llmsr_newton*.csv, results/model_comparison/summary/*.csv` |
+| Inspect results | `Get-ChildItem results/llmsr/newton*.csv, results/llmsr/model_comparison/summary/*.csv` |
 
 ### Expected Primary Result (Qwen, 5 Seeds)
 

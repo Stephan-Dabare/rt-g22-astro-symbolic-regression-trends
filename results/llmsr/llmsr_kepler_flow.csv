@@ -1,0 +1,31 @@
+method,equation,seed,recovered,nmse,r2,extrapolation_nmse,complexity,exponent_T,constant_error_pct,units_ok,acc01_cv,acc01_extrap,expression,simplified,runtime_s,equations_tried,valid_proposals,tokens,cubic_proposals,first_cubic_sample,train_mse,pysr_rule_expression,selection,n_islands,lowest_mse_expression,lowest_mse_train,initial_program,description,loss,model,mode,program,params
+llmsr,kepler,0,True,1.289837658005386,-0.2898376580053861,0.011232248987432867,9,,,True,False,True,1.00270122901983*a**3.0020011117118*exp(-0.00201849359846357*a),1.00270122901983*a**3.0020011117118*exp(-0.00201849359846357*a),1951.62,160,132,148371,123,1,1.580960638142699e-06,1.00270122901983*a**3.0020011117118*exp(-0.00201849359846357*a),lowest,4,1.00270122901983*a**3.0020011117118*exp(-0.00201849359846357*a),1.580960638142699e-06,affine,kepler,relative,deepseek-r1:8b,prefill,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized. The first parameter is the constant multiplier, the second is the exponent for the power law, and the third is an optional decay factor exponent.
+
+    Return:
+        A numpy array representing squared orbital period as the result of applying the mathematical function to the inputs.
+    """"""
+    # Use a power law with an exponent that can be optimized
+    return params[0] * a ** params[1] * np.exp(params[2] * a)","[1.0027012290198307, 3.0020011117118033, -0.0020184935984635726]"
+llmsr,kepler,1,False,0.00017979070374128382,0.9998202092962587,0.0002428963286866015,10,1.5,0.0,True,False,True,0.993287363089428*a**3 + 0.00849062370483831*a - 0.00283675783527531,0.993287363089428*a**3 + 0.00849062370483831*a - 0.00283675783527531,1920.77,160,145,145153,130,1,1.1956447579014756e-05,0.993287363089428*a**3 + 0.00849062370483831*a - 0.00283675783527531,lowest,4,0.993287363089428*a**3 + 0.00849062370483831*a - 0.00283675783527531,1.1956447579014756e-05,affine,kepler,relative,deepseek-r1:8b,prefill,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    return params[0] * a ** 3 + params[1] * a + params[2]","[0.9932873630894277, 0.008490623704838307, -0.002836757835275308]"
+llmsr,kepler,2,False,0.00023524065286151396,0.9997647593471385,0.0003009562897274726,16,1.5,0.0,True,True,True,0.989823281109518*a**3 + 0.0205546070365229*a**2 - 0.0101573284996529*a**1.5,0.989823281109518*a**3 + 0.0205546070365229*a**2 - 0.0101573284996529*a**1.5,1747.82,160,144,137094,102,1,8.15956545818539e-06,0.993287363089428*a**3 + 0.00849062370483831*a - 0.00283675783527531,lowest,4,0.989823281109518*a**3 + 0.0205546070365229*a**2 - 0.0101573284996529*a**1.5,8.15956545818539e-06,affine,kepler,relative,deepseek-r1:8b,prefill,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """""" Mathematical function for squared orbital period of a planet
+
+    Args:
+        a: A numpy array representing observations of semi-major axis of the planet's orbit in astronomical units (AU).
+        params: Array of numeric constants or parameters to be optimized (first parameter is mass-dependent, others can be for other systems).
+
+    Return:
+        A numpy array representing squared orbital period in years squared as the result of applying the mathematical function to the inputs.
+    """"""
+    return params[0] * np.power(a, 3) + params[1] * np.power(a, 2) + params[2] * np.power(a, 1.5)","[0.9898232811095182, 0.02055460703652287, -0.01015732849965291]"
+llmsr,kepler,3,False,0.0002221070604980339,0.9997778929395019,0.0003097260474800416,14,,,True,True,True,0.988538497421148*a**3 + 0.035652834250729*a**2*sin(0.341621810376718*a),a**2*(0.988538497421148*a + 0.035652834250729*sin(0.341621810376718*a)),1838.95,160,144,141893,129,2,1.4682808327054697e-06,1.00178293564409*a**3*exp(-0.0013882227184725*a),lowest,4,0.988538497421148*a**3 + 0.035652834250729*a**2*sin(0.341621810376718*a),1.4682808327054697e-06,affine,kepler,relative,deepseek-r1:8b,prefill,"def equation(a: np.ndarray, params: np.ndarray) -> np.ndarray:
+    """"""Improved version of `equation_v1`.""""""
+    p_squared = params[0] * np.power(a, 3) + params[1] * np.power(a, 2) * np.sin(params[2] * a)
+    return p_squared","[0.9885384974211477, 0.035652834250729015, 0.34162181037671824]"
